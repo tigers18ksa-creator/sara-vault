@@ -2906,7 +2906,7 @@ Object.assign(answerBank,{
 });
 
 function normalizeFloorQuestion(value){
- return String(value||'').normalize('NFKC').replace(/[\u0640\u200e\u200f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[.…،؛:!?؟()«»"'ـ]/g,'').replace(/\\s+/g,' ').trim();
+ return String(value||'').normalize('NFKC').replace(/[\u0640\u200e\u200f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[.…،؛:!?؟()«»"'ـ]/g,'').replace(/\s+/g,' ').trim();
 }
 function hostAnswerFor(q){
  const question=normalizeFloorQuestion(q);
@@ -2916,7 +2916,7 @@ function hostAnswerFor(q){
   if(matchedKey)raw=answerBank[matchedKey];
  }
  if(!raw)raw=hostAnswerForLegacy(q);
- const answer=String(raw||'').replace(/^\\s*(?:الإجابة النموذجية|الإجابة|مثال(?: لسؤال[^:]*?)?|أمثلة)\\s*[:：-]\\s*/,'').replace(/\\s*—\\s*بنفس الترتيب(?: تمامًا)?\\.?$/,'').trim();
+ const answer=String(raw||'').replace(/^\s*(?:الإجابة النموذجية|الإجابة|مثال(?: لسؤال[^:]*?)?|أمثلة)\s*[:：-]\s*/,'').replace(/\s*—\s*بنفس الترتيب(?: تمامًا)?\.?$/,'').trim();
  if(answer && !/اقبل أمثلة صحيحة|تطابق شرط السؤال|صياغة صحيحة تؤدي المعنى/i.test(answer))return answer;
  const category=categoryNames[categoryIndex]||'';
  const safeDefaults={
