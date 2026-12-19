@@ -1593,6 +1593,80 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #group .actions button{min-height:24px!important;padding:3px 2px!important;font-size:9px!important}
 }
 
+
+/* Larger group controls and participant cards; primary actions share their own row */
+#group .actions{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:7px!important;
+ width:100%!important;
+ margin:8px 0 6px!important;
+ align-items:stretch!important;
+}
+#group .actions #newGroupPromptBtn,
+#group .actions #startGroupBtn{
+ grid-row:1!important;
+ flex:none!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ min-height:48px!important;
+ padding:10px 6px!important;
+ font-size:clamp(13px,3.2vw,16px)!important;
+ font-weight:1000!important;
+ border-radius:11px!important;
+}
+#group .actions #newGroupPromptBtn{grid-column:1 / span 1!important}
+#group .actions #startGroupBtn{grid-column:2 / span 2!important}
+#group .actions button:not(#newGroupPromptBtn):not(#startGroupBtn){
+ min-height:40px!important;
+ width:100%!important;
+ max-width:none!important;
+ padding:8px 4px!important;
+ font-size:clamp(10px,2.6vw,13px)!important;
+ line-height:1.2!important;
+}
+#groupScores{
+ flex:0 0 clamp(190px,29vh,250px)!important;
+ height:clamp(190px,29vh,250px)!important;
+ min-height:190px!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ gap:5px!important;
+ padding:5px!important;
+}
+#groupScores .tile{
+ min-height:0!important;
+ padding:5px 4px!important;
+ border-width:2px!important;
+ border-radius:10px!important;
+ gap:3px!important;
+}
+#groupScores .tile b{
+ font-size:clamp(13px,3.4vw,18px)!important;
+ line-height:1.2!important;
+}
+#groupScores .tile small{
+ font-size:clamp(10px,2.7vw,13px)!important;
+ line-height:1.1!important;
+}
+#groupScores .tile .point-hint{
+ display:block!important;
+ font-size:clamp(9px,2.2vw,11px)!important;
+ line-height:1.1!important;
+}
+@media(max-height:700px){
+ #groupScores{flex-basis:clamp(170px,27vh,205px)!important;height:clamp(170px,27vh,205px)!important;min-height:170px!important}
+ #group .actions{gap:5px!important;margin:5px 0!important}
+ #group .actions #newGroupPromptBtn,#group .actions #startGroupBtn{min-height:42px!important}
+ #group .actions button:not(#newGroupPromptBtn):not(#startGroupBtn){min-height:34px!important}
+}
+@media(max-width:360px){
+ #group .actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #group .actions #newGroupPromptBtn{grid-column:1!important}
+ #group .actions #startGroupBtn{grid-column:2!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
