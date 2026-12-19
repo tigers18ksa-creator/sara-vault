@@ -2939,7 +2939,7 @@ function hostAnswerFor(q){
  return safeDefaults[category]||'السعودية، مصر، الأردن، الإمارات، الكويت.';
 }
 
-function newGroupPrompt(){if(categoryDone||gleft<=0)return;questionScored=false;scoredThisQuestion.clear();let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=displayGroupPrompt(groupPrompt);const answer=hostAnswerFor(groupPrompt);$('hostAnswerText').textContent=answer||'لا توجد إجابة مسجلة لهذا السؤال';$('hostAnswer').classList.remove('hidden');$('hostAnswer').style.setProperty('display','block','important');$('hostAnswer').style.setProperty('visibility','visible','important');$('hostAnswerText').style.setProperty('display','block','important');$('hostAnswerText').style.setProperty('visibility','visible','important');$('hostAnswerText').style.setProperty('font-size','34px','important');$('hostAnswerText').style.setProperty('font-weight','1000','important');$('hostAnswerText').style.setProperty('color','#17130e','important');renderGroupScores();saveState()}
+function newGroupPrompt(){if(categoryDone||gleft<=0)return;questionScored=false;scoredThisQuestion.clear();let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=displayGroupPrompt(groupPrompt);const answer=hostAnswerFor(groupPrompt);$('hostAnswerText').textContent=answer||'لا توجد إجابة مسجلة لهذا السؤال';$('hostAnswer').classList.remove('hidden');$('hostAnswer').style.setProperty('display','block','important');$('hostAnswer').style.setProperty('visibility','visible','important');$('hostAnswerText').style.setProperty('display','block','important');$('hostAnswerText').style.setProperty('visibility','visible','important');$('hostAnswerText').style.setProperty('font-size','46px','important');$('hostAnswerText').style.setProperty('font-weight','1000','important');$('hostAnswerText').style.setProperty('color','#17130e','important');renderGroupScores();saveState()}
 function startGroup(){if(gtimer||categoryDone||gleft<=0)return;gtimer=setInterval(()=>{gleft=Math.max(0,gleft-1);$('groupClock').textContent=formatClock(gleft);if(!gleft){pauseGroup();finishCategory()}},1000)}
 function pauseGroup(){if(gtimer){clearInterval(gtimer);gtimer=null}}
 function resetGroup(){pauseGroup();gleft=180;$('groupClock').textContent='03:00'}
@@ -3015,6 +3015,48 @@ restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textCo
  min-height:150px!important;
  max-height:none!important;
  margin:8px 0 4px!important;
+}
+</style>
+
+
+<style id="floor-answer-direct-extra-large-and-winner-emphasis">
+/* Answers: show only the answer itself, prominently */
+#group #hostAnswer{
+  min-height:104px!important;
+  padding:16px 12px!important;
+  margin:10px 0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+}
+#group #hostAnswer>b{display:none!important}
+#group #hostAnswerText{
+  display:block!important;
+  width:100%!important;
+  min-height:54px!important;
+  color:#17130e!important;
+  font-size:clamp(38px,10vw,52px)!important;
+  font-weight:1000!important;
+  line-height:1.35!important;
+  text-align:center!important;
+}
+#categoryResult:not(.hidden) .floor-result-winner{
+  font-size:clamp(25px,6vw,36px)!important;
+  line-height:1.5!important;
+  font-weight:1000!important;
+  padding:12px 8px!important;
+}
+#categoryResult:not(.hidden) .floor-result-winner .winner-name{
+  font-size:clamp(36px,9vw,50px)!important;
+  line-height:1.25!important;
+  padding:9px 16px!important;
+  margin:6px 3px!important;
+  font-weight:1000!important;
+}
+#categoryResult:not(.hidden) .floor-result-heading{
+  font-size:clamp(24px,5.8vw,34px)!important;
+  font-weight:1000!important;
 }
 </style>
 
