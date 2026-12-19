@@ -33,25 +33,34 @@ body{min-height:0}
 .panel p{margin:4px 0 8px}
 .panel label{margin:5px 0}
 .panel textarea{padding:8px;margin-top:4px}
-.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px}
+.roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
 .tile{padding:6px;border-radius:9px;font-size:13px}
 .tile small{font-size:11px}
 .tile button{padding:6px 4px;margin-top:4px;font-size:12px}
-#groupScores{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:34%;overflow-y:auto;overscroll-behavior:contain}
+#groupScores{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-height:none;overflow:visible;overscroll-behavior:auto;flex:0 0 auto}
+#groupScores .tile{padding:4px;text-align:center;min-width:0}#groupScores .tile b{font-size:clamp(10px,2.5vw,13px);white-space:normal;overflow-wrap:anywhere}#groupScores .tile small{display:block;font-size:10px;line-height:1.2}#groupScores .tile button{width:100%;padding:5px 2px;margin:3px 0 0;font-size:10px}
+#categoryStatus{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:11px;color:#765b32;margin:3px 0}
+#categoryResult{padding:7px;margin:5px 0;text-align:center;background:#fff6df;border:1px solid #d8bd83;border-radius:10px;font-weight:700;line-height:1.4}
+#group .clock{font-size:clamp(44px,8vh,66px)}
+#group .challenge{font-size:clamp(17px,3.8vw,24px);padding:8px;margin:5px 0;min-height:60px}
+#group .actions button{padding:7px 8px;font-size:11px}
 .challenge{min-height:0;padding:clamp(10px,2.5vh,18px) 10px;margin:7px 0;font-size:clamp(18px,4.5vw,27px);line-height:1.45}
 .clock{font-size:clamp(48px,11vh,76px);margin:5px;line-height:1}
 .actions{gap:3px;margin-top:6px}
 .actions button{padding:9px 10px;margin:1px;font-size:12px}
 .footer{flex:0 0 auto;padding:5px;font-size:11px}
-#players .roster{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none;overflow:visible;overscroll-behavior:auto;flex:0 0 auto}
+#players .roster{grid-template-columns:repeat(5,minmax(0,1fr));max-height:none;overflow:visible;overscroll-behavior:auto;flex:0 0 auto}
 @media(max-width:520px){
  .wrap{padding-left:8px;padding-right:8px}
  .top{gap:5px}
  .sub{font-size:12px}
  .pill{padding:4px 8px;font-size:10px}
  .tabs button{padding:9px 5px;font-size:12px}
- .panel{padding:9px}
- #groupScores{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .panel{padding:8px}
+ .tile{padding:4px;font-size:11px}
+ .tile b{font-size:11px;line-height:1.25}
+ #groupScores{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #players .roster{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-height:700px){
  .brand{font-size:25px}.sub{font-size:11px}
@@ -66,15 +75,15 @@ body{min-height:0}
 <div class="tabs"><button onclick="tab('players')">١. أسماء المشاركين</button><button onclick="tab('group')">٢. التحدي الجماعي</button></div>
 <section class="panel" id="players">
 <h2>👥 تسجيل المتسابقين</h2><p class="muted">أضف أسماء المشاركين ثم انتقل مباشرة للتحدي الجماعي. جميع الأسئلة صوتية ولا توجد مواجهات فردية.</p>
-<label>الأسماء — كل اسم في سطر<textarea id="rosterInput" rows="6" placeholder="سارة&#10;تايقر&#10;جمانة"></textarea></label>
+<label>الأسماء — كل اسم في سطر<textarea id="rosterInput" rows="3" placeholder="سارة&#10;تايقر&#10;جمانة"></textarea></label>
 <div class="actions"><button onclick="saveRoster()">حفظ الأسماء</button><button class="secondary" onclick="randomOrder()">خلط الأسماء</button><button class="danger" onclick="clearGame()">تصفير</button><button onclick="tab('group')">ابدأ التحدي الجماعي ←</button></div>
 <div id="rosterMsg" class="notice"></div><div id="roster" class="roster"></div>
 </section>
 
-<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">اقرأ السؤال للجميع، شغّل 60 ثانية، ثم سجّل نقطة لكل مشارك يجيب إجابة صحيحة.</p><label>الفئة الموحدة لكل المشاركين<select id="groupCategory"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سرعة بديهة</option><option>معلومات عامة</option><option>أكلات</option><option>سيارات</option></select></label><div class="challenge" id="groupPrompt">اضغط «اسحب تحديًا» لعرض سؤال جماعي</div><div class="actions"><button class="secondary" id="answerToggle" onclick="toggleHostAnswer()">إظهار الإجابة للمذيع</button></div><div id="hostAnswer" class="tile hidden" style="margin:5px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted"></div></div><div class="clock" id="groupClock">60</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 60 ثانية</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button></div><div id="groupScores" class="roster"></div></section>
+<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">ثلاث دقائق لكل فئة. أسرع إجابة صحيحة تحصل على نقطة، والنقاط تتجمع حتى إعلان الفائز النهائي.</p><div id="categoryStatus"><b id="categoryProgress">الفئة 1 من 15</b><span id="totalStandings">النقاط الإجمالية: 0</span></div><label>الفئة الحالية<select id="groupCategory" onchange="chooseCategory()"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سيارات</option><option>أكلات ومشروبات</option><option>رياضة</option><option>أفلام ومسلسلات</option><option>معلومات عامة</option><option>حيوانات</option><option>شخصيات مشهورة</option><option>أغاني وفنانين</option><option>أشياء من حولنا</option><option>سرعة بديهة</option><option>ذاكرة وتركيز</option><option>تحدي المذيع</option></select></label><div class="challenge" id="groupPrompt">اضغط «سؤال جديد» لعرض التحدي الجماعي</div><div class="actions"><button class="secondary" id="answerToggle" onclick="toggleHostAnswer()">إجابة المذيع</button></div><div id="hostAnswer" class="tile hidden" style="margin:4px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted"></div></div><div class="clock" id="groupClock">03:00</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 3 دقائق</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button><button class="danger" onclick="finishCategory()">إنهاء الفئة وإعلان الفائز</button><button id="nextCategoryBtn" class="hidden" onclick="nextCategory()">الفئة التالية ←</button></div><div id="categoryResult" class="hidden"></div><div id="groupScores" class="roster"></div></section>
 <p class="footer">خزنة سارة ✦ ذا فلور</p></main>
 <script>
-const $=id=>document.getElementById(id);let people=[],duel=null,left=45,timer=null,gleft=60,gtimer=null,groupPrompt='';
+const $=id=>document.getElementById(id);let people=[],duel=null,left=45,timer=null,gleft=180,gtimer=null,groupPrompt='',categoryIndex=0,categoryDone=false,categoryResults=[];const categoryNames=['أمثال شعبية','حروف وكلمات','دول وعواصم','سيارات','أكلات ومشروبات','رياضة','أفلام ومسلسلات','معلومات عامة','حيوانات','شخصيات مشهورة','أغاني وفنانين','أشياء من حولنا','سرعة بديهة','ذاكرة وتركيز','تحدي المذيع'];
 const banks={
 'أمثال شعبية':['أكمل المثل: الوقت كالسيف…','أكمل المثل: الصيف ضيّعت…','أكمل المثل: الصديق وقت…','أكمل المثل: النظافة من…','أكمل المثل: من جدّ…','أكمل المثل: المؤمن لا يُلدغ من…','أكمل المثل: على قد لحافك…','أكمل المثل: من زرع…','أكمل المثل: الباب اللي يجيك منه الريح…','أكمل المثل: عصفور باليد خير من…','أكمل المثل: إذا كان الكلام من فضة فالسكوت من…','أكمل المثل: ربّ أخٍ لك…','أكمل المثل: اسأل مجرّب ولا تسأل…','أكمل المثل: تجري الرياح بما لا تشتهي…','أكمل المثل: مدّ رجولك على قد…','أكمل المثل: لكل جواد…','أكمل المثل: من شبّ على شيء…','أكمل المثل: الجار قبل…'],
 'حروف وكلمات':['اذكر 5 كلمات تبدأ بحرف م','اذكر 5 أشياء تجدها في المطبخ','اذكر 5 كلمات تنتهي بحرف ة','اذكر 5 أسماء أولاد بحرف ع','اذكر 5 أشياء لونها أحمر','اذكر 5 مهن مختلفة','اذكر 5 أشياء تستخدمها يوميًا','اذكر 5 حيوانات تبدأ بحرف س'],
@@ -135,9 +144,9 @@ function toggleHostAnswer(){
 }
 
 function tab(id){['players','group'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='group')renderGroupScores()}
-function saveState(){try{localStorage.setItem('theFloorState',JSON.stringify({people,rosterInput:$('rosterInput').value}))}catch(e){}}
-function restoreState(){try{let s=JSON.parse(localStorage.getItem('theFloorState')||'null');if(s&&Array.isArray(s.people)){people=s.people;$('rosterInput').value=s.rosterInput||people.map(p=>p.name).join('\n');$('rosterMsg').textContent='تم استرجاع آخر لعبة محفوظة.';renderRoster();renderGroupScores()}}catch(e){}}
-function saveRoster(){let names=$('rosterInput').value.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);names=[...new Set(names)].slice(0,15);if(names.length<2){$('rosterMsg').textContent='أدخل اسمين على الأقل.';return}people=names.map((name,i)=>({id:i+1,name,groupPoints:0,active:true}));$('rosterMsg').textContent='تم تسجيل '+people.length+' مشاركًا. الفئة التي تختارها في التحدي تطبق على الجميع.';renderRoster();renderGroupScores();saveState()}
+function saveState(){try{localStorage.setItem('theFloorState',JSON.stringify({people,rosterInput:$('rosterInput').value,categoryIndex,categoryDone,categoryResults}))}catch(e){}}
+function restoreState(){try{let s=JSON.parse(localStorage.getItem('theFloorState')||'null');if(s&&Array.isArray(s.people)){people=s.people.map(p=>({...p,groupPoints:p.groupPoints||0,categoryPoints:p.categoryPoints||0}));categoryIndex=s.categoryIndex||0;categoryDone=!!s.categoryDone;categoryResults=s.categoryResults||[];$('rosterInput').value=s.rosterInput||people.map(p=>p.name).join('\n');$('rosterMsg').textContent='تم استرجاع آخر لعبة محفوظة.';renderRoster();renderGroupScores();$('groupCategory').value=categoryNames[categoryIndex]||categoryNames[0];renderCategoryStatus();if(categoryDone)showCategoryResult()}}catch(e){}}
+function saveRoster(){let names=$('rosterInput').value.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);names=[...new Set(names)].slice(0,15);if(names.length<2){$('rosterMsg').textContent='أدخل اسمين على الأقل.';return}people=names.map((name,i)=>({id:i+1,name,groupPoints:0,categoryPoints:0,active:true}));categoryIndex=0;categoryDone=false;categoryResults=[];gleft=180;pauseGroup();$('groupCategory').value=categoryNames[0];$('rosterMsg').textContent='تم تسجيل '+people.length+' مشاركًا. الفئة التي تختارها في التحدي تطبق على الجميع.';renderRoster();renderGroupScores();saveState()}
 function renderRoster(){$('roster').innerHTML=people.map(p=>'<div class="tile"><b>'+esc(p.name)+'</b></div>').join('')}
 function setCategory(id,c){let p=people.find(x=>x.id===id);if(p)p.category=c;renderBoard();saveState()}
 function fillSelects(){let opts=people.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' ('+p.squares+' مربع)</option>').join('');$('challenger').innerHTML=opts;$('defender').innerHTML=opts}
@@ -149,14 +158,20 @@ function startClock(){if(timer||!duel||duel.done)return;timer=setInterval(()=>{l
 function pauseClock(){if(timer){clearInterval(timer);timer=null}}
 function resetClock(){pauseClock();left=duel?duel.duration:Number($('duration').value);$('clock').textContent=left;$('clock').classList.remove('urgent')}
 function finishDuel(n){if(!duel||duel.done)return;pauseClock();duel.done=true;let {a,b}=duel;if(n===1){b.squares=Math.max(0,b.squares-1);a.squares++;a.wins++;a.points+=10;$('result').textContent='🎉 '+a.name+' فاز واستولى على مربع '+b.name+'!'}else if(n===2){b.wins++;b.points+=10;$('result').textContent='🛡️ '+b.name+' دافع عن مربعه بنجاح!'}else{$('result').textContent='🤝 انتهت المواجهة بالتعادل؛ لم تتغير ملكية المربعات.'}renderBoard();renderRank();fillSelects();saveState();$('score1').textContent=a.squares;$('score2').textContent=b.squares}
-function renderGroupScores(){$('groupScores').innerHTML=people.map(p=>'<div class="tile"><b>'+esc(p.name)+'</b><small>نقاط التحدي الجماعي: '+(p.groupPoints||0)+'</small><button onclick="groupPoint('+p.id+')">+ نقطة</button></div>').join('')}
-function groupPoint(id){let p=people.find(x=>x.id===id);if(p){p.groupPoints=(p.groupPoints||0)+1;renderGroupScores();saveState()}}
-function newGroupPrompt(){let c=$('groupCategory').value,arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=groupPrompt;$('hostAnswerText').textContent=hostAnswerFor(groupPrompt);$('hostAnswer').classList.add('hidden');$('answerToggle').textContent='إظهار الإجابة للمذيع'}
-function startGroup(){if(gtimer)return;gtimer=setInterval(()=>{gleft=Math.max(0,gleft-1);$('groupClock').textContent=gleft;if(!gleft)pauseGroup()},1000)}
+function renderGroupScores(){let sorted=[...people].sort((a,b)=>(b.groupPoints||0)-(a.groupPoints||0));$('groupScores').innerHTML=sorted.map(p=>'<div class="tile"><b>'+esc(p.name)+'</b><small>الفئة: '+(p.categoryPoints||0)+' · الإجمالي: '+(p.groupPoints||0)+'</small><button '+(categoryDone?'disabled':'')+' onclick="groupPoint('+p.id+')">+1 الأسرع</button></div>').join('');$('totalStandings').textContent='النقاط الإجمالية: '+people.reduce((n,p)=>n+(p.groupPoints||0),0)}
+function groupPoint(id){if(categoryDone)return;let p=people.find(x=>x.id===id);if(p){p.groupPoints=(p.groupPoints||0)+1;p.categoryPoints=(p.categoryPoints||0)+1;renderGroupScores();saveState()}}
+function renderCategoryStatus(){$('categoryProgress').textContent='الفئة '+(categoryIndex+1)+' من '+categoryNames.length+' · '+categoryNames[categoryIndex];$('groupCategory').value=categoryNames[categoryIndex];$('groupCategory').disabled=categoryDone||categoryResults.length>0}
+function chooseCategory(){let i=categoryNames.indexOf($('groupCategory').value);if(i>=0){categoryIndex=i;categoryDone=false;gleft=180;$('groupClock').textContent='03:00';renderCategoryStatus();saveState()}}
+function formatClock(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function newGroupPrompt(){if(categoryDone)return;let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=groupPrompt;$('hostAnswerText').textContent=hostAnswerFor(groupPrompt);$('hostAnswer').classList.add('hidden');$('answerToggle').textContent='إجابة المذيع';saveState()}
+function startGroup(){if(gtimer||categoryDone||gleft<=0)return;gtimer=setInterval(()=>{gleft=Math.max(0,gleft-1);$('groupClock').textContent=formatClock(gleft);if(!gleft){pauseGroup();$('groupPrompt').textContent='انتهى وقت الفئة! أعلن النتيجة بالضغط على «إنهاء الفئة».'}},1000)}
 function pauseGroup(){if(gtimer){clearInterval(gtimer);gtimer=null}}
-function resetGroup(){pauseGroup();gleft=60;$('groupClock').textContent=gleft}
+function resetGroup(){pauseGroup();gleft=180;$('groupClock').textContent='03:00'}
+function showCategoryResult(){let max=Math.max(0,...people.map(p=>p.categoryPoints||0));let winners=people.filter(p=>(p.categoryPoints||0)===max);let label=max===0?'لم يحصل أحد على نقاط في هذه الفئة.':(winners.length>1?'تعادل: ':'فائز الفئة: ')+winners.map(p=>esc(p.name)).join('، ')+' — '+max+' نقطة';$('categoryResult').textContent=label+' | الترتيب الإجمالي: '+[...people].sort((a,b)=>(b.groupPoints||0)-(a.groupPoints||0)).map(p=>esc(p.name)+' '+(p.groupPoints||0)).join(' · ');$('categoryResult').classList.remove('hidden')}
+function finishCategory(){if(categoryDone||!people.length)return;pauseGroup();categoryDone=true;categoryResults.push({category:categoryNames[categoryIndex],scores:people.map(p=>({id:p.id,name:p.name,points:p.categoryPoints||0}))});showCategoryResult();$('nextCategoryBtn').classList.remove('hidden');$('nextCategoryBtn').textContent=categoryIndex===categoryNames.length-1?'إعلان الفائز النهائي':'الفئة التالية ←';renderGroupScores();saveState()}
+function nextCategory(){if(!categoryDone)return;if(categoryIndex>=categoryNames.length-1){let max=Math.max(0,...people.map(p=>p.groupPoints||0)),w=people.filter(p=>(p.groupPoints||0)===max);$('categoryResult').textContent='🏆 الفائز النهائي: '+(w.length>1?'تعادل بين ':'')+w.map(p=>esc(p.name)).join('، ')+' — '+max+' نقطة إجمالية. الترتيب: '+[...people].sort((a,b)=>(b.groupPoints||0)-(a.groupPoints||0)).map((p,i)=>(i+1)+') '+esc(p.name)+' '+(p.groupPoints||0)).join(' | ');$('nextCategoryBtn').classList.add('hidden');return}categoryIndex++;categoryDone=false;people.forEach(p=>p.categoryPoints=0);gleft=180;$('groupClock').textContent='03:00';$('categoryResult').classList.add('hidden');$('nextCategoryBtn').classList.add('hidden');$('groupPrompt').textContent='ابدأ الفئة الجديدة بالضغط على «سؤال جديد»';$('hostAnswer').classList.add('hidden');renderCategoryStatus();renderGroupScores();saveState()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function clearGame(){if(!confirm('تأكيد تصفير جميع أسماء ونتائج اللعبة؟'))return;people=[];duel=null;$('rosterInput').value='';$('roster').innerHTML='';$('rosterMsg').textContent='تم تصفير اللعبة.';renderGroupScores();localStorage.removeItem('theFloorState')}
+function clearGame(){if(!confirm('تأكيد تصفير جميع أسماء ونتائج اللعبة؟'))return;people=[];duel=null;categoryIndex=0;categoryDone=false;categoryResults=[];gleft=180;pauseGroup();$('groupClock').textContent='03:00';$('rosterInput').value='';$('roster').innerHTML='';$('rosterMsg').textContent='تم تصفير اللعبة.';renderGroupScores();localStorage.removeItem('theFloorState')}
 function home(){location.href='app.html'}
-restoreState();renderGroupScores();tab('players');
+restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textContent=formatClock(gleft);tab('players');
 </script></body></html>
