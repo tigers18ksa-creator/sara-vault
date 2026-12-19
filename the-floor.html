@@ -322,6 +322,74 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 /* Ensure inactive stages stay hidden even when stage layout uses !important */
 #home.hidden,#players.hidden,#group.hidden{display:none!important}
 #home:not(.hidden),#players:not(.hidden),#group:not(.hidden){display:flex}
+
+/* Clean, responsive participant registration layout */
+#players:not(.hidden){
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:10px!important;
+ width:100%!important;
+ min-width:0!important;
+ height:auto!important;
+ min-height:0!important;
+ overflow:visible!important;
+ padding:14px!important;
+ box-sizing:border-box!important;
+}
+#players h2{width:100%;margin:0 0 2px!important;text-align:right;font-size:clamp(19px,4.5vw,24px)!important}
+#players>p{width:100%;margin:0 0 4px!important;font-size:14px!important;line-height:1.55!important;text-align:right}
+#players>label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+ color:#55442f!important;font-size:14px!important;font-weight:800!important;
+}
+#players textarea#rosterInput{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:105px!important;height:105px!important;max-height:180px!important;
+ box-sizing:border-box!important;resize:vertical!important;
+ margin:7px 0 0!important;padding:12px!important;
+ border:1px solid #9e907b!important;border-radius:12px!important;
+ background:#fffdf8!important;color:#211d18!important;
+ font-size:16px!important;line-height:1.7!important;text-align:right!important;
+ direction:rtl!important;white-space:pre-wrap!important;
+}
+#players .actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;width:100%!important;margin:0!important;
+}
+#players .actions button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:48px!important;height:auto!important;
+ padding:10px 7px!important;margin:0!important;border-radius:11px!important;
+ font-size:clamp(12px,3.2vw,15px)!important;line-height:1.35!important;
+ white-space:normal!important;word-break:normal!important;
+}
+#players #rosterMsg{width:100%!important;margin:0!important;text-align:right!important}
+#players #roster{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(58px,auto)!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:0!important;flex:none!important;
+}
+#players #roster .tile{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:58px!important;height:auto!important;
+ padding:8px 5px!important;border-radius:10px!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ text-align:center!important;
+}
+#players #roster .tile b{
+ display:block!important;width:100%!important;
+ font-size:clamp(13px,3.5vw,17px)!important;line-height:1.35!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:360px){
+ #players #roster{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #players .actions button{font-size:12px!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
