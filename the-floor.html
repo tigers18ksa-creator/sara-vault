@@ -1518,6 +1518,81 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 #group .actions #newGroupPromptBtn:active,
 #group .actions #startGroupBtn:active{transform:translateY(-5px) scale(.98)!important}
 
+
+/* Fit the complete control area above the fixed 15-player name grid */
+#group:not(.hidden){
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ padding-bottom:calc(clamp(118px,29vh,180px) + 12px)!important;
+ gap:2px!important;
+}
+#groupScores{
+ position:absolute!important;
+ left:5px!important;right:5px!important;bottom:5px!important;
+ top:auto!important;
+ width:auto!important;
+ height:clamp(118px,29vh,180px)!important;
+ min-height:118px!important;max-height:180px!important;
+ flex:none!important;order:99!important;
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ gap:3px!important;padding:3px!important;margin:0!important;
+ overflow:hidden!important;z-index:5!important;
+}
+#group>h2{flex:0 0 auto!important;margin:0 0 2px!important;font-size:15px!important;line-height:1.15!important}
+#group>p.muted{flex:0 0 auto!important;margin:0 0 2px!important;font-size:10px!important;line-height:1.2!important}
+#group #categoryStatus{flex:0 0 auto!important;margin:1px 0!important;font-size:10px!important}
+#group>label{flex:0 0 auto!important;margin:1px 0!important;font-size:11px!important;line-height:1.1!important}
+#group>label select{margin-top:2px!important;padding:5px 7px!important;height:30px!important;font-size:12px!important}
+#group #groupPrompt{
+ flex:0 1 auto!important;min-height:38px!important;
+ margin:3px 0!important;padding:5px 8px!important;
+ font-size:clamp(14px,3.2vw,19px)!important;line-height:1.25!important;
+}
+#group #hostAnswer{
+ flex:0 0 auto!important;margin:2px 0!important;
+ padding:4px 8px!important;border-width:1px 1px 3px!important;
+}
+#group #hostAnswer>b{font-size:11px!important;margin:0 0 1px!important;line-height:1.15!important}
+#group #hostAnswerText{font-size:clamp(12px,2.8vw,16px)!important;line-height:1.2!important}
+#group .clock,#group #groupClock{
+ flex:0 0 auto!important;margin:1px auto!important;
+ padding:1px 8px!important;font-size:clamp(19px,4.5vw,25px)!important;
+ line-height:1!important;
+}
+#group .actions{
+ flex:0 0 auto!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:wrap!important;justify-content:center!important;align-content:center!important;
+ gap:3px!important;margin:2px 0!important;padding:0!important;
+}
+#group .actions button{
+ flex:1 1 calc(33.333% - 5px)!important;
+ min-width:0!important;max-width:calc(33.333% - 2px)!important;
+ height:auto!important;min-height:27px!important;
+ padding:4px 3px!important;margin:0!important;
+ font-size:clamp(9px,2.4vw,11px)!important;line-height:1.1!important;
+ white-space:normal!important;
+}
+#group .actions #newGroupPromptBtn,#group .actions #startGroupBtn{
+ top:auto!important;transform:none!important;
+ min-height:30px!important;height:auto!important;
+ font-size:clamp(10px,2.6vw,12px)!important;
+}
+#group .actions #newGroupPromptBtn:active,#group .actions #startGroupBtn:active{transform:scale(.98)!important}
+#group #categoryResult{flex:0 0 auto!important;margin:2px 0!important;padding:4px!important;font-size:11px!important}
+@media(max-height:500px){
+ #group:not(.hidden){padding-bottom:calc(26vh + 10px)!important}
+ #groupScores{height:26vh!important;min-height:100px!important;max-height:130px!important}
+ #group #groupPrompt{min-height:32px!important;font-size:13px!important;padding:3px 6px!important}
+ #group #hostAnswer{padding:2px 6px!important}
+ #group #hostAnswer>b{font-size:10px!important}
+ #group #hostAnswerText{font-size:12px!important}
+ #group .actions button{min-height:24px!important;padding:3px 2px!important;font-size:9px!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
