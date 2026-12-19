@@ -504,6 +504,67 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupScores{flex-basis:220px!important;height:220px!important;min-height:220px!important}
  #groupScores .tile b{font-size:14px!important}
 }
+
+/* Final timed-screen scoreboard layout: readable name, visible score and action */
+#groupScores{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ gap:5px!important;
+ flex:0 0 clamp(230px,32vh,285px)!important;
+ height:clamp(230px,32vh,285px)!important;
+ min-height:230px!important;
+ max-height:285px!important;
+ padding:5px!important;
+ overflow:hidden!important;
+}
+#groupScores .tile{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) auto auto!important;
+ align-content:center!important;
+ justify-items:stretch!important;
+ gap:2px!important;
+ min-width:0!important;min-height:0!important;height:100%!important;
+ padding:4px 3px!important;overflow:hidden!important;
+ border:2px solid #9d895f!important;border-radius:9px!important;
+ background:#fffdf7!important;
+}
+#groupScores .tile b{
+ display:block!important;grid-row:1!important;
+ width:100%!important;min-width:0!important;
+ margin:0!important;padding:0 1px!important;
+ color:#171512!important;
+ font-size:clamp(14px,3.8vw,18px)!important;
+ font-weight:950!important;line-height:1.18!important;
+ text-align:center!important;
+ white-space:normal!important;overflow:visible!important;
+ text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+#groupScores .tile small{
+ display:block!important;grid-row:2!important;
+ margin:0!important;padding:0!important;
+ color:#46351f!important;
+ font-size:clamp(12px,3vw,14px)!important;
+ font-weight:950!important;line-height:1.15!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+#groupScores .tile button{
+ display:block!important;grid-row:3!important;
+ width:100%!important;min-width:0!important;
+ height:25px!important;min-height:25px!important;
+ margin:0!important;padding:3px 2px!important;
+ border-radius:6px!important;
+ font-size:clamp(10px,2.6vw,12px)!important;
+ font-weight:900!important;line-height:1!important;white-space:nowrap!important;
+}
+@media(max-height:740px){
+ #groupScores{flex-basis:220px!important;height:220px!important;min-height:220px!important}
+ #groupScores .tile b{font-size:14px!important}
+ #groupScores .tile small{font-size:11px!important}
+ #groupScores .tile button{height:22px!important;min-height:22px!important;font-size:10px!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
