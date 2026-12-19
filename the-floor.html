@@ -1011,6 +1011,25 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 #home .start-button:active{transform:scale(.97);filter:brightness(1.18)}
 #home .muted{color:#dcecff!important}
 
+
+/* Subtle emphasis for the two primary group-play actions only */
+#newGroupPromptBtn,#startGroupBtn{
+ min-height:44px!important;
+ padding:11px 17px!important;
+ font-size:clamp(14px,3.6vw,16px)!important;
+ font-weight:1000!important;
+ border-radius:12px!important;
+ box-shadow:0 3px 0 #07182c66,0 0 10px #4aa7ff35!important;
+ position:relative;
+ z-index:1;
+}
+#startGroupBtn{
+ padding-left:20px!important;padding-right:20px!important;
+ border:1px solid #a9d9ff!important;
+ box-shadow:0 3px 0 #07182c66,0 0 13px #3b9fff66!important;
+}
+#newGroupPromptBtn{border:1px solid #a9d9ff!important}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
@@ -1022,7 +1041,7 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 <div id="rosterMsg" class="notice"></div><div id="roster" class="roster"></div>
 </section>
 
-<section class="panel hidden" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">ثلاث دقائق لكل فئة. أسرع إجابة صحيحة تحصل على نقطة، والنقاط تتجمع حتى إعلان الفائز النهائي.</p><div id="categoryStatus"><b id="categoryProgress">الفئة 1 من 15</b><span id="totalStandings">النقاط الإجمالية: 0</span></div><label>الفئة الحالية<select id="groupCategory" onchange="chooseCategory()"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سيارات</option><option>أكلات ومشروبات</option><option>رياضة</option><option>أفلام ومسلسلات</option><option>معلومات عامة</option><option>حيوانات</option><option>شخصيات مشهورة</option><option>أغاني وفنانين</option><option>أشياء من حولنا</option><option>سرعة بديهة</option><option>ذاكرة وتركيز</option><option>تحدي المذيع</option></select></label><div class="challenge" id="groupPrompt">اضغط «سؤال جديد» لعرض التحدي الجماعي</div><div id="hostAnswer" class="tile" style="display:block;margin:4px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted">ستظهر الإجابة ومعيار التصحيح هنا تلقائيًا عند عرض السؤال.</div></div><div class="clock" id="groupClock">03:00</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 3 دقائق</button><button class="secondary reset-game-btn" onclick="resetPointsOnly()">↻ لعبة جديدة · تصفير النقاط</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button><button class="danger" onclick="finishCategory()">إنهاء الفئة وإعلان الفائز</button><button id="nextCategoryBtn" class="hidden" onclick="nextCategory()">الفئة التالية ←</button></div><div id="categoryResult" class="hidden"></div><div id="groupScores" class="roster"></div></section>
+<section class="panel hidden" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">ثلاث دقائق لكل فئة. أسرع إجابة صحيحة تحصل على نقطة، والنقاط تتجمع حتى إعلان الفائز النهائي.</p><div id="categoryStatus"><b id="categoryProgress">الفئة 1 من 15</b><span id="totalStandings">النقاط الإجمالية: 0</span></div><label>الفئة الحالية<select id="groupCategory" onchange="chooseCategory()"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سيارات</option><option>أكلات ومشروبات</option><option>رياضة</option><option>أفلام ومسلسلات</option><option>معلومات عامة</option><option>حيوانات</option><option>شخصيات مشهورة</option><option>أغاني وفنانين</option><option>أشياء من حولنا</option><option>سرعة بديهة</option><option>ذاكرة وتركيز</option><option>تحدي المذيع</option></select></label><div class="challenge" id="groupPrompt">اضغط «سؤال جديد» لعرض التحدي الجماعي</div><div id="hostAnswer" class="tile" style="display:block;margin:4px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted">ستظهر الإجابة ومعيار التصحيح هنا تلقائيًا عند عرض السؤال.</div></div><div class="clock" id="groupClock">03:00</div><div class="actions"><button id="newGroupPromptBtn" onclick="newGroupPrompt()">سؤال جديد</button><button id="startGroupBtn" onclick="startGroup()">ابدأ 3 دقائق</button><button class="secondary reset-game-btn" onclick="resetPointsOnly()">↻ لعبة جديدة · تصفير النقاط</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button><button class="danger" onclick="finishCategory()">إنهاء الفئة وإعلان الفائز</button><button id="nextCategoryBtn" class="hidden" onclick="nextCategory()">الفئة التالية ←</button></div><div id="categoryResult" class="hidden"></div><div id="groupScores" class="roster"></div></section>
 <p class="footer">خزنة سارة ✦ ذا فلور</p></main>
 <script>
 const $=id=>document.getElementById(id);let people=[],duel=null,left=45,timer=null,gleft=180,gtimer=null,groupPrompt='',categoryIndex=0,categoryDone=false,categoryResults=[],questionScored=false,scoredThisQuestion=new Set();const categoryNames=['أمثال شعبية','حروف وكلمات','دول وعواصم','سيارات','أكلات ومشروبات','رياضة','أفلام ومسلسلات','معلومات عامة','حيوانات','شخصيات مشهورة','أغاني وفنانين','أشياء من حولنا','سرعة بديهة','ذاكرة وتركيز','تحدي المذيع'];
