@@ -1870,6 +1870,44 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #newGroupPromptBtn{min-height:42px!important;padding:9px 13px!important}
  #groupScores .player-point-card{padding:4px 3px!important}
 }
+
+/* Improve timer readability and enlarge category finish action */
+#groupClock{
+ color:#fff!important;
+ -webkit-text-stroke:2px #111!important;
+ paint-order:stroke fill!important;
+ font-size:clamp(66px,12vh,92px)!important;
+ line-height:1.08!important;
+ letter-spacing:2px!important;
+ text-shadow:0 0 2px #000,0 0 8px #fff8,0 0 18px #d8a744aa!important;
+}
+#group .actions button.danger[onclick="finishCategory()"]{
+ font-size:clamp(17px,4.2vw,21px)!important;
+ font-weight:1000!important;
+ min-height:52px!important;
+ padding:14px 20px!important;
+ border-width:3px!important;
+ border-color:#ffe1e1!important;
+ border-radius:13px!important;
+ box-shadow:0 4px 0 #451317,0 0 14px #ff777788!important;
+}
+#players .name-entry{
+ border:2px solid #fff!important;
+ box-shadow:inset 0 0 0 1px #d8d8d8,inset 0 1px 6px #fff,0 0 0 1px #777,0 3px 8px #0004!important;
+}
+#players .name-entry input{
+ border:2px solid #fff!important;
+ outline:1px solid #b8b8b8!important;
+ box-shadow:inset 0 1px 4px #0001,0 0 0 1px #777!important;
+}
+#players .name-entry:focus-within{
+ border-color:#fff!important;
+ box-shadow:inset 0 0 0 1px #fff,0 0 0 2px #fff,0 0 12px #fff9!important;
+}
+@media(max-height:700px){
+ #groupClock{font-size:clamp(58px,10vh,76px)!important}
+ #group .actions button.danger[onclick="finishCategory()"]{min-height:48px!important;padding:11px 16px!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
