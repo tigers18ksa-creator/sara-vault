@@ -2537,3 +2537,28 @@ restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textCo
 #categoryResult:not(.hidden) .floor-result-controls select{min-height:52px!important;font-size:clamp(16px,4vw,19px)!important}
 @media(max-width:520px){#categoryResult:not(.hidden) .floor-result-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}#categoryResult:not(.hidden) .floor-result-row{min-height:54px!important;padding:6px 5px!important}}
 </style>
+
+
+<style id="floor-participant-count-number-visible">
+/* Keep the selected participant number fully visible inside the count control */
+#players #playerCount{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:52px!important;
+  min-height:52px!important;
+  box-sizing:border-box!important;
+  padding:0 14px!important;
+  text-align:center!important;
+  text-align-last:center!important;
+  direction:rtl!important;
+  font-size:19px!important;
+  font-weight:1000!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  background-position:left 10px center!important;
+  background-size:18px 18px!important;
+}
+</style>
