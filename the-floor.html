@@ -2968,6 +2968,56 @@ restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textCo
 #categoryResult .winner-name{display:inline-block!important;margin:3px!important;padding:5px 10px!important;background:#d5ad45!important;color:#172238!important;border-radius:8px!important;font-weight:1000!important}
 @media(max-width:520px){#categoryResult .floor-result-list{grid-template-columns:1fr!important}#categoryResult:not(.hidden){inset:2vh 2vw!important;max-height:96vh!important}}
 </style>
+
+<style id="floor-answer-visible-layout-fix">
+/* The group panel previously clipped overflowing content, including the answer. */
+#group.panel:not(.hidden){
+ display:flex!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ scrollbar-width:thin!important;
+}
+#group #hostAnswer{
+ position:relative!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ min-height:84px!important;
+ margin:8px 0!important;
+ padding:12px!important;
+ display:block!important;
+ visibility:visible!important;
+ background:#fff1b8!important;
+ border:3px solid #a87518!important;
+ border-radius:14px!important;
+ box-sizing:border-box!important;
+}
+#group #hostAnswerText{
+ display:block!important;
+ visibility:visible!important;
+ width:100%!important;
+ color:#17130e!important;
+ font-family:Tahoma,Arial,sans-serif!important;
+ font-size:clamp(30px,8vw,40px)!important;
+ font-weight:1000!important;
+ line-height:1.45!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+#group #groupPrompt{flex:0 0 auto!important;min-height:70px!important}
+#group #groupScores{
+ order:99!important;
+ flex:0 0 auto!important;
+ height:auto!important;
+ min-height:150px!important;
+ max-height:none!important;
+ margin:8px 0 4px!important;
+}
+</style>
+
 </body></html>
 
 <style id="floor-results-readable-all-players-and-stable-name-inputs">
