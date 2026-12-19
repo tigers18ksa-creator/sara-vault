@@ -70,6 +70,35 @@ body{min-height:0}
  .footer{display:none}
 }
 
+
+/* Updated darker, higher-contrast game theme */
+body{background:#39383d;color:#242326}
+.brand{color:#d2ad68;text-shadow:0 2px 8px #0003}
+.sub{color:#d0c7b8}
+.panel{background:#d9d4cb;border-color:#77716a;box-shadow:0 7px 22px #0004}
+.tabs button{background:#242326;color:#fff;border-color:#111}
+.tabs button:first-child{background:#a77d3f;color:#fff}
+button{background:#b48745;color:#fff;box-shadow:0 2px 5px #0002}
+button.secondary{background:#171719;color:#fff;border:1px solid #050505}
+button.danger{background:#783b3d;color:#fff}
+input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
+.challenge{background:#f0ece4;border-color:#aa936b;color:#282522;box-shadow:inset 0 0 0 1px #fff8}
+#players .tile{background:#f0ece4;border:1px solid #8d806e;padding:8px 5px;text-align:center;box-shadow:0 2px 5px #0002}
+#players .tile b{font-size:clamp(12px,3vw,16px);font-weight:900;color:#191919;line-height:1.3}
+#groupScores .tile{background:#f5f0e6;border:2px solid #9d895f;box-shadow:0 2px 7px #0002;padding:8px 4px}
+#groupScores .tile b{font-size:clamp(14px,3.4vw,19px);font-weight:900;color:#151515}
+#groupScores .tile small{font-size:clamp(11px,2.5vw,13px);font-weight:900;color:#51432e}
+#groupScores .tile button{background:#171719;color:#fff;font-weight:900}
+.reset-game-btn{background:#171719!important;color:#f3d28e!important;border:2px solid #b28a4d!important;font-weight:900!important}
+#categoryResult{background:#eee6d7;border-color:#9a7841;box-shadow:0 3px 10px #0002;font-size:clamp(14px,3.5vw,18px)}
+#categoryResult .winner-name{background:#886127;color:#fff;font-size:1.2em;padding:5px 12px;box-shadow:0 2px 5px #0003}
+#categoryResult.final-winner{background:#202024;color:#f4e7c9;border:3px solid #d0a957;padding:clamp(14px,3vh,24px);font-size:clamp(18px,4.5vw,25px);box-shadow:0 0 0 3px #202024,0 8px 24px #0005}
+#categoryResult.final-winner .winner-name{display:inline-block;background:linear-gradient(135deg,#f4d88f,#c0923f);color:#211a0e;font-size:clamp(24px,7vw,38px);padding:9px 20px;margin:7px 3px;border:2px solid #fff0c2;border-radius:12px;text-shadow:none;box-shadow:0 4px 12px #0006}
+#categoryResult.final-winner .muted{color:#e4d7bc;font-weight:700;margin-top:10px}
+#categoryStatus{color:#59421f;font-weight:900}
+.pill{background:#27262a;color:#f0d59f;border-color:#9d7b45}
+@media(max-width:520px){#players .tile b{font-size:12px}#groupScores .tile b{font-size:14px}#groupScores .tile small{font-size:11px}}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <div class="tabs"><button onclick="tab('players')">١. أسماء المشاركين</button><button onclick="tab('group')">٢. التحدي الجماعي</button></div>
@@ -80,7 +109,7 @@ body{min-height:0}
 <div id="rosterMsg" class="notice"></div><div id="roster" class="roster"></div>
 </section>
 
-<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">ثلاث دقائق لكل فئة. أسرع إجابة صحيحة تحصل على نقطة، والنقاط تتجمع حتى إعلان الفائز النهائي.</p><div id="categoryStatus"><b id="categoryProgress">الفئة 1 من 15</b><span id="totalStandings">النقاط الإجمالية: 0</span></div><label>الفئة الحالية<select id="groupCategory" onchange="chooseCategory()"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سيارات</option><option>أكلات ومشروبات</option><option>رياضة</option><option>أفلام ومسلسلات</option><option>معلومات عامة</option><option>حيوانات</option><option>شخصيات مشهورة</option><option>أغاني وفنانين</option><option>أشياء من حولنا</option><option>سرعة بديهة</option><option>ذاكرة وتركيز</option><option>تحدي المذيع</option></select></label><div class="challenge" id="groupPrompt">اضغط «سؤال جديد» لعرض التحدي الجماعي</div><div class="actions"><button class="secondary" id="answerToggle" onclick="toggleHostAnswer()">إجابة المذيع</button></div><div id="hostAnswer" class="tile hidden" style="margin:4px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted"></div></div><div class="clock" id="groupClock">03:00</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 3 دقائق</button><button class="secondary" onclick="resetPointsOnly()">تصفير النقاط لجولة جديدة</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button><button class="danger" onclick="finishCategory()">إنهاء الفئة وإعلان الفائز</button><button id="nextCategoryBtn" class="hidden" onclick="nextCategory()">الفئة التالية ←</button></div><div id="categoryResult" class="hidden"></div><div id="groupScores" class="roster"></div></section>
+<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">ثلاث دقائق لكل فئة. أسرع إجابة صحيحة تحصل على نقطة، والنقاط تتجمع حتى إعلان الفائز النهائي.</p><div id="categoryStatus"><b id="categoryProgress">الفئة 1 من 15</b><span id="totalStandings">النقاط الإجمالية: 0</span></div><label>الفئة الحالية<select id="groupCategory" onchange="chooseCategory()"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سيارات</option><option>أكلات ومشروبات</option><option>رياضة</option><option>أفلام ومسلسلات</option><option>معلومات عامة</option><option>حيوانات</option><option>شخصيات مشهورة</option><option>أغاني وفنانين</option><option>أشياء من حولنا</option><option>سرعة بديهة</option><option>ذاكرة وتركيز</option><option>تحدي المذيع</option></select></label><div class="challenge" id="groupPrompt">اضغط «سؤال جديد» لعرض التحدي الجماعي</div><div class="actions"><button class="secondary" id="answerToggle" onclick="toggleHostAnswer()">إجابة المذيع</button></div><div id="hostAnswer" class="tile hidden" style="margin:4px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة النموذجية ومعيار قبول الإجابات</b><div id="hostAnswerText" class="muted"></div></div><div class="clock" id="groupClock">03:00</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 3 دقائق</button><button class="secondary reset-game-btn" onclick="resetPointsOnly()">↻ لعبة جديدة · تصفير النقاط</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button><button class="danger" onclick="finishCategory()">إنهاء الفئة وإعلان الفائز</button><button id="nextCategoryBtn" class="hidden" onclick="nextCategory()">الفئة التالية ←</button></div><div id="categoryResult" class="hidden"></div><div id="groupScores" class="roster"></div></section>
 <p class="footer">خزنة سارة ✦ ذا فلور</p></main>
 <script>
 const $=id=>document.getElementById(id);let people=[],duel=null,left=45,timer=null,gleft=180,gtimer=null,groupPrompt='',categoryIndex=0,categoryDone=false,categoryResults=[],questionScored=false;const categoryNames=['أمثال شعبية','حروف وكلمات','دول وعواصم','سيارات','أكلات ومشروبات','رياضة','أفلام ومسلسلات','معلومات عامة','حيوانات','شخصيات مشهورة','أغاني وفنانين','أشياء من حولنا','سرعة بديهة','ذاكرة وتركيز','تحدي المذيع'];
