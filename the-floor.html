@@ -100,63 +100,61 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 @media(max-width:520px){#players .tile b{font-size:12px}#groupScores .tile b{font-size:14px}#groupScores .tile small{font-size:11px}}
 
 
-/* Participant scoreboard: full names, readable and anchored during play */
+/* Fixed participant scoreboard: all names remain visible during the round */
+#group{display:flex;flex-direction:column;min-height:0}
 #groupScores{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:5px!important;
-  position:sticky;
-  bottom:0;
-  z-index:20;
-  max-height:32vh;
-  overflow-y:auto!important;
-  overflow-x:hidden!important;
-  overscroll-behavior:contain;
-  padding:5px 2px max(5px,env(safe-area-inset-bottom));
-  margin-top:7px;
+  grid-auto-rows:minmax(0,1fr);
+  gap:4px!important;
+  flex:0 0 clamp(150px,34vh,270px)!important;
+  height:clamp(150px,34vh,270px)!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  position:relative!important;
+  bottom:auto!important;
+  z-index:2;
+  padding:5px 2px;
+  margin-top:6px;
   background:#d9d4cb;
   border-top:2px solid #9d895f;
   border-radius:10px;
 }
 #groupScores .tile{
   min-width:0!important;
-  padding:7px 5px!important;
+  min-height:0!important;
+  padding:4px 3px!important;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
+  justify-content:center;
+  gap:2px;
   text-align:center;
+  overflow:visible!important;
 }
 #groupScores .tile b{
-  display:block;
-  width:100%;
-  min-width:0;
-  white-space:normal!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-  line-height:1.25!important;
-  font-size:clamp(11px,2.8vw,15px)!important;
+  display:block;width:100%;min-width:0;
+  white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;line-height:1.15!important;
+  font-size:clamp(10px,2.8vw,15px)!important;
 }
 #groupScores .tile small{
-  display:block;
-  white-space:normal!important;
-  overflow-wrap:anywhere;
-  line-height:1.25;
-  margin-top:3px;
-  font-size:clamp(10px,2.3vw,12px)!important;
+  display:block;white-space:normal!important;overflow-wrap:anywhere;
+  line-height:1.1;margin-top:1px;font-size:clamp(9px,2.2vw,11px)!important;
 }
 #groupScores .tile button{
-  width:100%;
-  min-width:0;
-  white-space:normal;
-  line-height:1.2;
-  font-size:clamp(9px,2.2vw,11px)!important;
+  width:100%;min-width:0;white-space:normal;
+  line-height:1.1;font-size:clamp(8px,2vw,10px)!important;
+  padding:3px 1px!important;margin:1px 0 0!important;
 }
-@media(max-width:360px){
-  #groupScores{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:34vh}
+@media(max-width:520px){
+  #groupScores{grid-template-columns:repeat(3,minmax(0,1fr))!important;flex-basis:34vh!important;height:34vh!important}
 }
-
+@media(max-height:700px){
+  #groupScores{flex-basis:30vh!important;height:30vh!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <div class="tabs"><button onclick="tab('players')">١. أسماء المشاركين</button><button onclick="tab('group')">٢. التحدي الجماعي</button></div>
