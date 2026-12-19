@@ -1036,7 +1036,7 @@ Object.assign(answerBank,{"أكمل المثل: اللي ما يعرف الصق�
 
 function displayGroupPrompt(q){
  if(categoryNames[categoryIndex]!=='أمثال شعبية')return q;
- return q.replace(/^أكمل المثل:\\s*/,'').replace(/…$/,' ........');
+ return q.replace(/^أكمل المثل:\s*/,'').replace(/…$/,' ........');
 }
 function hostAnswerFor(q){
  if(answerBank[q])return answerBank[q];
