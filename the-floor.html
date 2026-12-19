@@ -1079,6 +1079,54 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 #players #playerCount{width:100%!important;min-height:40px!important;margin:4px 0 9px!important}
 @media(min-width:520px){#players .name-input-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
+
+/* Registration: fit every participant input on one fixed screen (2–15 players) */
+#players:not(.hidden){
+ height:100%!important;max-height:100%!important;min-height:0!important;
+ overflow:hidden!important;display:flex!important;flex-direction:column!important;
+ gap:4px!important;padding:7px!important;box-sizing:border-box!important;
+}
+#players .name-input-grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;gap:4px!important;
+ flex:1 1 0!important;min-height:0!important;height:auto!important;
+ max-height:none!important;overflow:hidden!important;
+}
+#players .name-entry{
+ display:flex!important;min-height:0!important;height:100%!important;
+ box-sizing:border-box!important;padding:3px 4px!important;gap:2px!important;
+ border-radius:7px!important;font-size:10px!important;line-height:1.05!important;
+ overflow:hidden!important;
+}
+#players .name-entry span{
+ display:block!important;font-size:10px!important;line-height:1.05!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#players .name-entry input{
+ min-height:0!important;height:27px!important;max-height:27px!important;
+ padding:3px 5px!important;font-size:12px!important;line-height:1.1!important;
+}
+#players #roster{display:none!important}
+#players #playerCount{min-height:34px!important;height:34px!important;margin:1px 0 3px!important}
+#players .actions{flex:0 0 auto!important;gap:4px!important}
+#players .actions button{min-height:34px!important;height:34px!important;padding:4px!important;font-size:11px!important}
+#players #rosterMsg{flex:0 0 auto!important;min-height:0!important;font-size:10px!important;line-height:1.15!important}
+#players h2{flex:0 0 auto!important;font-size:17px!important;line-height:1.1!important}
+#players>p{flex:0 0 auto!important;font-size:10px!important;line-height:1.2!important}
+#players>label{flex:0 0 auto!important;font-size:11px!important}
+@media(min-width:520px){
+ #players .name-input-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-height:700px){
+ #players:not(.hidden){gap:3px!important;padding:5px!important}
+ #players .name-input-grid{gap:3px!important}
+ #players .name-entry{padding:2px 3px!important}
+ #players .name-entry input{height:24px!important;max-height:24px!important;font-size:11px!important}
+ #players .actions button{height:30px!important;min-height:30px!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
