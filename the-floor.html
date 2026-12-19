@@ -565,6 +565,44 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupScores .tile small{font-size:11px!important}
  #groupScores .tile button{height:22px!important;min-height:22px!important;font-size:10px!important}
 }
+
+/* Compact timed challenge header; prioritize category, names and scores */
+#group:not(.hidden)>h2,
+#group:not(.hidden)>p.muted,
+#group:not(.hidden)>#categoryStatus{display:none!important}
+#group:not(.hidden)>label{margin-top:0!important}
+#groupScores{
+ flex:0 0 clamp(250px,38vh,330px)!important;
+ height:clamp(250px,38vh,330px)!important;
+ min-height:250px!important;
+ max-height:330px!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ gap:5px!important;padding:5px!important;
+}
+#groupScores .tile{
+ grid-template-rows:minmax(0,1fr) auto auto!important;
+ gap:3px!important;padding:5px 4px!important;
+ border-width:2px!important;
+}
+#groupScores .tile b{
+ font-size:clamp(17px,4.5vw,21px)!important;
+ font-weight:1000!important;line-height:1.22!important;
+}
+#groupScores .tile small{
+ font-size:clamp(14px,3.6vw,17px)!important;
+ font-weight:1000!important;line-height:1.2!important;
+ color:#241707!important;
+}
+#groupScores .tile button{
+ min-height:27px!important;height:27px!important;
+ font-size:clamp(11px,2.8vw,13px)!important;font-weight:950!important;
+}
+@media(max-height:740px){
+ #groupScores{flex-basis:clamp(230px,36vh,275px)!important;height:clamp(230px,36vh,275px)!important;min-height:230px!important}
+ #groupScores .tile b{font-size:clamp(15px,4vw,18px)!important}
+ #groupScores .tile small{font-size:clamp(13px,3.2vw,15px)!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
