@@ -1213,6 +1213,40 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupScores .player-point-card b,#groupScores .tile b{font-size:clamp(14px,3.8vw,18px)!important}
 }
 
+
+/* Final visual cleanup: hide numbered navigation and use matte burgundy participant cards */
+#gameTabs{display:none!important}
+#groupScores .player-point-card,
+#groupScores .tile{
+ background:#542d37!important;
+ background-image:none!important;
+ border:1px solid #79535d!important;
+ box-shadow:inset 0 1px 0 #ffffff12,0 2px 5px #0003!important;
+}
+#groupScores .player-point-card b,
+#groupScores .tile b{color:#fff!important}
+#groupScores .player-point-card small,
+#groupScores .tile small{color:#f0dfe3!important}
+/* Registration page: replace the blue treatment with dark neutral grey */
+#players .name-entry{
+ background:#34373d!important;
+ background-image:none!important;
+ border:1px solid #555a63!important;
+ box-shadow:inset 0 1px 2px #ffffff0a,0 2px 5px #0003!important;
+ color:#f1f1f1!important;
+}
+#players .name-entry input{
+ background:#484c54!important;
+ border:1px solid #686e78!important;
+ color:#fff!important;
+}
+#players .name-entry input::placeholder{color:#c2c5ca!important}
+#players #playerCount{
+ background:#3b3f46!important;
+ color:#fff!important;
+ border:1px solid #666c76!important;
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
