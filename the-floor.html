@@ -37,13 +37,13 @@ body{min-height:0}
 .tile{padding:6px;border-radius:9px;font-size:13px}
 .tile small{font-size:11px}
 .tile button{padding:6px 4px;margin-top:4px;font-size:12px}
-#groupScores{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:34%;overflow:hidden}
+#groupScores{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-height:34%;overflow-y:auto;overscroll-behavior:contain}
 .challenge{min-height:0;padding:clamp(10px,2.5vh,18px) 10px;margin:7px 0;font-size:clamp(18px,4.5vw,27px);line-height:1.45}
 .clock{font-size:clamp(48px,11vh,76px);margin:5px;line-height:1}
 .actions{gap:3px;margin-top:6px}
 .actions button{padding:9px 10px;margin:1px;font-size:12px}
 .footer{flex:0 0 auto;padding:5px;font-size:11px}
-#players .roster{max-height:36%;overflow:hidden}
+#players .roster{max-height:36%;overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:520px){
  .wrap{padding-left:8px;padding-right:8px}
  .top{gap:5px}
