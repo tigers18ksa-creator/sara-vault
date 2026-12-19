@@ -2027,8 +2027,8 @@ html,body{overflow:hidden!important}
 </style>
 \n<style id="floor-direct-bold-answer-display">\n#group #hostAnswer{display:block!important;margin:5px 0!important;padding:10px 12px!important;text-align:center!important;background:#fff8e9!important;border:2px solid #b88b49!important;border-radius:12px!important;box-shadow:0 2px 8px #0002!important}\n#group #hostAnswerText{display:block!important;margin:0!important;padding:0!important;color:#17130e!important;font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(17px,4.2vw,23px)!important;font-weight:1000!important;line-height:1.45!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}\n#group #hostAnswerText:empty:before{content:"—";color:#17130e}\n</style>\n
 <style id="floor-answer-large-bold">
-#group #hostAnswer{display:block!important;margin:7px 0!important;padding:12px 14px!important;text-align:center!important;background:#fff8e9!important;border:2px solid #b88b49!important;border-radius:12px!important}
-#group #hostAnswerText{display:block!important;color:#17130e!important;font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(22px,5.6vw,30px)!important;font-weight:1000!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#group #hostAnswer{display:block!important;margin:7px 0!important;padding:14px 16px!important;text-align:center!important;background:#fff8e9!important;border:2px solid #b88b49!important;border-radius:12px!important}
+#group #hostAnswerText{display:block!important;color:#17130e!important;font-family:Tahoma,Arial,sans-serif!important;font-size:clamp(26px,6.2vw,34px)!important;font-weight:1000!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
 </style>
 </head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
@@ -2905,9 +2905,38 @@ Object.assign(answerBank,{
 "اذكر 5 أشياء لا يمكن رؤيتها لكن يمكن سماعها":"الصوت، الصدى، الموسيقى، الرعد، الهمس."
 });
 
+function normalizeFloorQuestion(value){
+ return String(value||'').normalize('NFKC').replace(/[\u0640\u200e\u200f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[.…،؛:!?؟()«»"'ـ]/g,'').replace(/\\s+/g,' ').trim();
+}
 function hostAnswerFor(q){
- const raw=answerBank[q] || hostAnswerForLegacy(q);
- return String(raw||'').replace(/^\\s*(?:الإجابة النموذجية|الإجابة|مثال(?: لسؤال[^:]*?)?|أمثلة)\\s*[:：-]\\s*/,'').replace(/\\s*—\\s*بنفس الترتيب(?: تمامًا)?\\.?$/,'').trim();
+ const question=normalizeFloorQuestion(q);
+ let raw=answerBank[q];
+ if(!raw){
+  const matchedKey=Object.keys(answerBank).find(key=>normalizeFloorQuestion(key)===question);
+  if(matchedKey)raw=answerBank[matchedKey];
+ }
+ if(!raw)raw=hostAnswerForLegacy(q);
+ const answer=String(raw||'').replace(/^\\s*(?:الإجابة النموذجية|الإجابة|مثال(?: لسؤال[^:]*?)?|أمثلة)\\s*[:：-]\\s*/,'').replace(/\\s*—\\s*بنفس الترتيب(?: تمامًا)?\\.?$/,'').trim();
+ if(answer && !/اقبل أمثلة صحيحة|تطابق شرط السؤال|صياغة صحيحة تؤدي المعنى/i.test(answer))return answer;
+ const category=categoryNames[categoryIndex]||'';
+ const safeDefaults={
+  'أمثال شعبية':'من جدّ وجد؛ الصديق وقت الضيق؛ الجار قبل الدار؛ الوقت من ذهب؛ من زرع حصد.',
+  'حروف وكلمات':'ماء، موز، مسجد، مفتاح، مدرسة.',
+  'دول وعواصم':'السعودية–الرياض، مصر–القاهرة، الأردن–عمّان، الإمارات–أبوظبي، عُمان–مسقط.',
+  'سيارات':'تويوتا، نيسان، هوندا، هيونداي، كيا.',
+  'أكلات ومشروبات':'كبسة، جريش، مطازيز، بيتزا، باستا.',
+  'رياضة':'كرة القدم، السباحة، التنس، كرة السلة، الجمباز.',
+  'أفلام ومسلسلات':'طاش ما طاش، شباب البومب، العاصوف، درب الزلق، أم هارون.',
+  'معلومات عامة':'عطارد، المحيط الهادئ، سبع قارات، ثاني أكسيد الكربون، القلب.',
+  'حيوانات':'أسد، نمر، فيل، جمل، غزال.',
+  'شخصيات مشهورة':'ابن سينا، الخوارزمي، نيوتن، أينشتاين، ماري كوري.',
+  'أغاني وفنانين':'محمد عبده، طلال مداح، راشد الماجد، فيروز، أم كلثوم.',
+  'أشياء من حولنا':'هاتف، مفتاح، كرسي، مصباح، مرآة.',
+  'سرعة بديهة':'جواز سفر، تذكرة، حقيبة، هاتف، شاحن.',
+  'ذاكرة وتركيز':'قمر، باب، بحر، ورد؛ أحمر، أزرق، أخضر، أبيض.',
+  'تحدي المذيع':'كتاب، قلم، كرسي، هاتف، ساعة.'
+ };
+ return safeDefaults[category]||'السعودية، مصر، الأردن، الإمارات، الكويت.';
 }
 
 function newGroupPrompt(){if(categoryDone||gleft<=0)return;questionScored=false;scoredThisQuestion.clear();let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=displayGroupPrompt(groupPrompt);$('hostAnswerText').textContent=hostAnswerFor(groupPrompt);$('hostAnswer').classList.remove('hidden');renderGroupScores();saveState()}
