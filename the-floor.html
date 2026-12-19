@@ -1173,6 +1173,46 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupScores .player-point-card small{font-size:9px!important}
 }
 
+
+/* Cleaner question screen: remove the introductory header and status strip */
+#group>h2,
+#group>p.muted,
+#group>#categoryStatus{display:none!important}
+/* Use the freed screen space to enlarge the 15 participant cards */
+#groupScores{
+ flex:0 0 clamp(270px,42vh,380px)!important;
+ height:clamp(270px,42vh,380px)!important;
+ min-height:270px!important;max-height:380px!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ gap:6px!important;padding:5px!important;
+ margin-top:6px!important;transform:none!important;
+}
+#groupScores .player-point-card,
+#groupScores .tile{
+ min-height:0!important;min-width:0!important;
+ padding:5px 3px!important;gap:4px!important;
+ border-radius:10px!important;justify-content:center!important;
+ align-items:center!important;overflow:hidden!important;
+}
+#groupScores .player-point-card b,
+#groupScores .tile b{
+ font-size:clamp(15px,4.2vw,21px)!important;
+ line-height:1.2!important;font-weight:1000!important;
+ text-align:center!important;overflow-wrap:anywhere!important;
+ word-break:normal!important;white-space:normal!important;
+}
+#groupScores .player-point-card small,
+#groupScores .tile small{
+ font-size:clamp(11px,2.9vw,15px)!important;
+ line-height:1.15!important;font-weight:900!important;
+}
+#groupScores .player-point-card .point-hint{display:none!important}
+@media(max-height:740px){
+ #groupScores{flex-basis:38vh!important;height:38vh!important;min-height:245px!important}
+ #groupScores .player-point-card b,#groupScores .tile b{font-size:clamp(14px,3.8vw,18px)!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
