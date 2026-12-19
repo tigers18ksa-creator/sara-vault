@@ -660,6 +660,76 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  margin:0!important;padding:2px!important;
  font-size:11px!important;line-height:1!important;
 }
+
+/* Final scoreboard layout: clearer names, with score and action kept on separate rows */
+#groupScores{
+ flex:0 0 clamp(205px,35vh,275px)!important;
+ height:clamp(205px,35vh,275px)!important;
+ min-height:205px!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ gap:4px!important;
+ padding:4px!important;
+ overflow:hidden!important;
+}
+#groupScores .tile{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) auto auto!important;
+ grid-template-areas:"playername" "playerscore" "pointaction"!important;
+ align-content:stretch!important;
+ justify-items:stretch!important;
+ align-items:center!important;
+ gap:1px!important;
+ min-width:0!important;min-height:0!important;
+ padding:3px 3px!important;
+ overflow:hidden!important;
+}
+#groupScores .tile b{
+ grid-area:playername!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;min-width:0!important;
+ margin:0!important;padding:0 1px!important;
+ color:#111!important;
+ font-size:clamp(13px,3.3vw,17px)!important;
+ font-weight:1000!important;
+ line-height:1.12!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow:hidden!important;
+ overflow-wrap:anywhere!important;
+ word-break:normal!important;
+}
+#groupScores .tile small{
+ grid-area:playerscore!important;
+ display:block!important;
+ width:100%!important;
+ margin:0!important;padding:1px 0!important;
+ color:#382b18!important;
+ font-size:clamp(10px,2.5vw,12px)!important;
+ font-weight:900!important;
+ line-height:1!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+}
+#groupScores .tile button{
+ grid-area:pointaction!important;
+ display:block!important;
+ width:100%!important;min-width:0!important;
+ height:19px!important;min-height:19px!important;
+ margin:0!important;padding:1px 2px!important;
+ font-size:clamp(9px,2.2vw,11px)!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
+@media(max-height:700px){
+ #groupScores{flex-basis:clamp(195px,34vh,235px)!important;height:clamp(195px,34vh,235px)!important;min-height:195px!important}
+ #groupScores .tile b{font-size:clamp(12px,3vw,15px)!important}
+ #groupScores .tile button{height:17px!important;min-height:17px!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
@@ -754,7 +824,7 @@ function groupPoint(id){if(categoryDone||scoredThisQuestion.has(id))return;let p
 function renderCategoryStatus(){$('categoryProgress').textContent='الفئة '+(categoryIndex+1)+' من '+categoryNames.length+' · '+categoryNames[categoryIndex];$('groupCategory').value=categoryNames[categoryIndex];$('groupCategory').disabled=categoryDone||categoryResults.length>0}
 function chooseCategory(){let i=categoryNames.indexOf($('groupCategory').value);if(i>=0){categoryIndex=i;categoryDone=false;gleft=180;$('groupClock').textContent='03:00';renderCategoryStatus();saveState()}}
 function formatClock(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function newGroupPrompt(){if(categoryDone||gleft<=0)return;questionScored=false;scoredThisQuestion.clear();let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=groupPrompt;$('hostAnswerText').textContent=hostAnswerFor(groupPrompt);$('hostAnswer').classList.remove('hidden');saveState()}
+function newGroupPrompt(){if(categoryDone||gleft<=0)return;questionScored=false;scoredThisQuestion.clear();let c=categoryNames[categoryIndex],arr=banks[c]||banks['حروف وكلمات'];groupPrompt=arr[Math.floor(Math.random()*arr.length)];$('groupPrompt').textContent=groupPrompt;$('hostAnswerText').textContent=hostAnswerFor(groupPrompt);$('hostAnswer').classList.remove('hidden');renderGroupScores();saveState()}
 function startGroup(){if(gtimer||categoryDone||gleft<=0)return;gtimer=setInterval(()=>{gleft=Math.max(0,gleft-1);$('groupClock').textContent=formatClock(gleft);if(!gleft){pauseGroup();finishCategory()}},1000)}
 function pauseGroup(){if(gtimer){clearInterval(gtimer);gtimer=null}}
 function resetGroup(){pauseGroup();gleft=180;$('groupClock').textContent='03:00'}
