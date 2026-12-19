@@ -71,7 +71,7 @@ body{min-height:0}
 <div id="rosterMsg" class="notice"></div><div id="roster" class="roster"></div>
 </section>
 
-<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">اقرأ السؤال للجميع، شغّل 60 ثانية، ثم سجّل نقطة لكل مشارك يجيب إجابة صحيحة.</p><label>الفئة الموحدة لكل المشاركين<select id="groupCategory"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سرعة بديهة</option><option>معلومات عامة</option><option>أكلات</option><option>سيارات</option></select></label><div class="challenge" id="groupPrompt">اضغط «اسحب تحديًا» لعرض سؤال جماعي</div><div class="clock" id="groupClock">60</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 60 ثانية</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button></div><div id="groupScores" class="roster"></div></section>
+<section class="panel" id="group"><h2>🎤 التحدي الجماعي</h2><p class="muted">اقرأ السؤال للجميع، شغّل 60 ثانية، ثم سجّل نقطة لكل مشارك يجيب إجابة صحيحة.</p><label>الفئة الموحدة لكل المشاركين<select id="groupCategory"><option>أمثال شعبية</option><option>حروف وكلمات</option><option>دول وعواصم</option><option>سرعة بديهة</option><option>معلومات عامة</option><option>أكلات</option><option>سيارات</option></select></label><div class="challenge" id="groupPrompt">اضغط «اسحب تحديًا» لعرض سؤال جماعي</div><div class="actions"><button class="secondary" id="answerToggle" onclick="toggleHostAnswer()">إظهار الإجابة للمذيع</button></div><div id="hostAnswer" class="tile hidden" style="margin:5px 0;text-align:right;border-color:#c7a66d;background:#fff8e9"><b>الإجابة / معيار التصحيح</b><div id="hostAnswerText" class="muted"></div></div><div class="clock" id="groupClock">60</div><div class="actions"><button onclick="newGroupPrompt()">سؤال جديد</button><button onclick="startGroup()">ابدأ 60 ثانية</button><button class="secondary" onclick="pauseGroup()">إيقاف</button><button class="secondary" onclick="resetGroup()">إعادة الوقت</button></div><div id="groupScores" class="roster"></div></section>
 <p class="footer">خزنة سارة ✦ ذا فلور</p></main>
 <script>
 const $=id=>document.getElementById(id);let people=[],duel=null,left=45,timer=null,gleft=60,gtimer=null,groupPrompt='';
@@ -92,6 +92,48 @@ const banks={
 'ذاكرة وتركيز':['ردد بالعكس: قمر، باب، بحر، ورد','اذكر أسماء هذه الألوان بعد سماعها: أحمر، أزرق، أخضر، أبيض','قل 5 كلمات تبدأ بآخر حرف من كلمة مدرسة','اذكر الأرقام من 20 إلى 1 بالعكس'],
 'تحدي المذيع':['المذيع يختار سؤالًا مباشرًا من عنده','المذيع يطلب تسمية 5 أشياء خلال الوقت','المذيع يختار حرفًا وعلى اللاعب ذكر كلمات دون تكرار']
 };
+
+const answerBank={
+'أكمل من البداية: الوقت كالسيف…':'إن لم تقطعه قطعك.',
+'أكمل من النهاية: … في الصيف ضيّعت اللبن':'رجع بخُفَّي حُنين؟ لا؛ المثل المقصود: «الصيف ضيّعتِ اللبن» يقال لمن أضاع الفرصة. (الصياغة الأشهر: «الصيف ضيّعتِ اللبن»).',
+'أكمل من البداية: الصديق وقت…':'الضيق.',
+'أكمل من النهاية: … من الإيمان':'النظافة من الإيمان.',
+'أكمل من البداية: من جدّ…':'وجد.',
+'أكمل من النهاية: … لا يُلدغ من جحر مرتين':'المؤمن.',
+'أكمل من البداية: على قد لحافك…':'مد رجليك.',
+'أكمل من النهاية: … من زرع حصد':'من جدّ وجد ومن زرع حصد.',
+'أكمل من البداية: الباب اللي يجيك منه…':'الريح سدّه واستريح.',
+'أكمل من النهاية: … عصفور باليد ولا عشرة على الشجرة':'عصفور باليد خير من عشرة على الشجرة.',
+'أكمل من البداية: إذا كان الكلام من فضة…':'فالسكوت من ذهب.',
+'أكمل من النهاية: … ربّ أخٍ لك لم تلده أمك':'رُبَّ أخٍ لك لم تلده أمك.',
+'أكمل من البداية: اسأل مجرّب…':'ولا تسأل طبيب (صيغة شعبية متداولة).',
+'أكمل من النهاية: … تجري الرياح بما لا تشتهي السفن':'تجري الرياح بما لا تشتهي السفن.',
+'أكمل من البداية: مدّ رجولك…':'على قد لحافك.',
+'أكمل من النهاية: … لكل جواد كبوة':'لكل جواد كبوة.',
+'أكمل من البداية: من شبّ على شيء…':'شاب عليه.',
+'أكمل من النهاية: … الجار قبل الدار':'الجار قبل الدار.',
+'ما عاصمة اليابان؟':'طوكيو.',
+'كم عدد أيام السنة الكبيسة؟':'366 يومًا.',
+'ما أكبر كوكب في المجموعة الشمسية؟':'المشتري.',
+'ما الحيوان المعروف بسفينة الصحراء؟':'الجمل.',
+'ما اللغة الرسمية في البرازيل؟':'البرتغالية.',
+'ما العنصر الذي رمزه O؟':'الأكسجين.'
+};
+function hostAnswerFor(q){
+ if(answerBank[q])return answerBank[q];
+ if(q&&q.startsWith('اذكر '))return 'هذا سؤال إجابات متعددة: اقبل أي إجابات صحيحة تحقق العدد والشرط المذكور في السؤال، وارفض التكرار أو الإجابات الخارجة عن الفئة. أمثلة: '+(q.includes('دول')?'السعودية، مصر، اليابان، فرنسا، البرازيل.':q.includes('سيارات')?'تويوتا، نيسان، هوندا، فورد، هيونداي.':q.includes('أكلات')?'كبسة، جريش، قرصان، مطازيز، مرقوق.':'اختر أمثلة صحيحة مطابقة للشرط، ولا تشترط نفس الكلمات حرفيًا.');
+ if(q&&q.startsWith('ردد بالعكس'))return 'ورد، بحر، باب، قمر.';
+ if(q&&q.startsWith('اذكر أسماء هذه الألوان'))return 'الألوان المذكورة: أحمر، أزرق، أخضر، أبيض. المطلوب تذكرها بعد سماعها.';
+ if(q&&q.startsWith('اذكر الأرقام'))return '20، 19، 18… حتى 1 بالترتيب التنازلي.';
+ return 'التحدي من اختيار المذيع؛ قيّم الإجابة حسب الشرط الذي أعلنته للمشاركين.';
+}
+function toggleHostAnswer(){
+ const box=$('hostAnswer'),btn=$('answerToggle');
+ const opening=box.classList.contains('hidden');
+ box.classList.toggle('hidden',!opening);
+ btn.textContent=opening?'إخفاء الإجابة':'إظهار الإجابة للمذيع';
+}
+
 function tab(id){['players','group'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='group')renderGroupScores()}
 function saveState(){try{localStorage.setItem('theFloorState',JSON.stringify({people,rosterInput:$('rosterInput').value}))}catch(e){}}
 function restoreState(){try{let s=JSON.parse(localStorage.getItem('theFloorState')||'null');if(s&&Array.isArray(s.people)){people=s.people;$('rosterInput').value=s.rosterInput||people.map(p=>p.name).join('\n');$('rosterMsg').textContent='تم استرجاع آخر لعبة محفوظة.';renderRoster();renderGroupScores()}}catch(e){}}
