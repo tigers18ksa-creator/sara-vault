@@ -43,7 +43,7 @@ body{min-height:0}
 .actions{gap:3px;margin-top:6px}
 .actions button{padding:9px 10px;margin:1px;font-size:12px}
 .footer{flex:0 0 auto;padding:5px;font-size:11px}
-#players .roster{max-height:36%;overflow-y:auto;overscroll-behavior:contain}
+#players .roster{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none;overflow:visible;overscroll-behavior:auto;flex:0 0 auto}
 @media(max-width:520px){
  .wrap{padding-left:8px;padding-right:8px}
  .top{gap:5px}
