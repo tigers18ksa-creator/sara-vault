@@ -309,10 +309,20 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupScores .tile button{min-width:22px!important;width:22px!important;height:22px!important;min-height:22px!important;padding:1px!important}
 }
 
-</style></head><body><main class="wrap">
+/* Dedicated opening screen for The Floor */
+.start-screen{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(10px,2.5vh,20px);padding:10px}
+#home{background:linear-gradient(145deg,#29282c,#454047);border:2px solid #b88b49;color:#fff;display:flex;flex-direction:column;justify-content:center}
+#home .start-kicker{color:#e4c88f;font-size:clamp(13px,3vw,17px);font-weight:800}
+#home h1{margin:0;color:#e3bd76;font-size:clamp(42px,11vw,76px);letter-spacing:2px;text-shadow:0 4px 18px #0008}
+#home p{max-width:520px;color:#f3eadb;font-size:clamp(16px,4vw,21px);line-height:1.7}
+.start-features{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.start-features span{background:#f0e6d4;color:#3b3023;border:1px solid #c8a66b;border-radius:20px;padding:8px 11px;font-size:clamp(11px,2.7vw,14px);font-weight:800}
+#home .start-button{width:min(90%,300px);padding:16px 20px;border:2px solid #f2d99f;border-radius:14px;background:linear-gradient(135deg,#d9b36e,#98703a);color:#21190e;font-size:clamp(18px,4.5vw,23px);font-weight:900;box-shadow:0 6px 18px #0005}
+#home .muted{color:#e3d4b9;text-align:center}</style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
-<div class="tabs"><button onclick="tab('players')">١. أسماء المشاركين</button><button onclick="tab('group')">٢. التحدي الجماعي</button></div>
-<section class="panel" id="players">
+<section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
+<div class="tabs hidden" id="gameTabs"><button onclick="tab('players')">١. أسماء المشاركين</button><button onclick="tab('group')">٢. التحدي الجماعي</button></div>
+<section class="panel hidden" id="players">
 <h2>👥 تسجيل المتسابقين</h2><p class="muted">أضف أسماء المشاركين ثم انتقل مباشرة للتحدي الجماعي. جميع الأسئلة صوتية ولا توجد مواجهات فردية.</p>
 <label>الأسماء — كل اسم في سطر<textarea id="rosterInput" rows="3" placeholder="سارة&#10;تايقر&#10;جمانة"></textarea></label>
 <div class="actions"><button onclick="saveRoster()">حفظ الأسماء</button><button class="secondary" onclick="randomOrder()">خلط الأسماء</button><button class="danger" onclick="clearGame()">تصفير الكل</button><button onclick="tab('group')">ابدأ التحدي الجماعي ←</button></div>
@@ -382,7 +392,7 @@ function toggleHostAnswer(){
  btn.textContent=opening?'إخفاء الإجابة':'إظهار الإجابة للمذيع';
 }
 
-function tab(id){['players','group'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='group')renderGroupScores()}
+function tab(id){['home','players','group'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('gameTabs').classList.toggle('hidden',id==='home');if(id==='group')renderGroupScores()}
 function saveState(){try{localStorage.setItem('theFloorState',JSON.stringify({people,rosterInput:$('rosterInput').value,categoryIndex,categoryDone,categoryResults,scoredThisQuestion:[...scoredThisQuestion]}))}catch(e){}}
 function restoreState(){try{let s=JSON.parse(localStorage.getItem('theFloorState')||'null');if(s&&Array.isArray(s.people)){people=s.people.map(p=>({...p,groupPoints:p.groupPoints||0,categoryPoints:p.categoryPoints||0}));categoryIndex=s.categoryIndex||0;categoryDone=!!s.categoryDone;categoryResults=s.categoryResults||[];scoredThisQuestion=new Set(s.scoredThisQuestion||[]);$('rosterInput').value=s.rosterInput||people.map(p=>p.name).join('\n');$('rosterMsg').textContent='تم استرجاع آخر لعبة محفوظة.';renderRoster();renderGroupScores();$('groupCategory').value=categoryNames[categoryIndex]||categoryNames[0];renderCategoryStatus();if(categoryDone)showCategoryResult()}}catch(e){}}
 function saveRoster(){let names=$('rosterInput').value.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);names=[...new Set(names)].slice(0,15);if(names.length<2){$('rosterMsg').textContent='أدخل اسمين على الأقل.';return}people=names.map((name,i)=>({id:i+1,name,groupPoints:0,categoryPoints:0,active:true}));categoryIndex=0;categoryDone=false;categoryResults=[];questionScored=false;scoredThisQuestion.clear();gleft=180;pauseGroup();$('groupClock').textContent='03:00';$('categoryResult').classList.add('hidden');$('nextCategoryBtn').classList.add('hidden');renderCategoryStatus();$('groupCategory').value=categoryNames[0];$('rosterMsg').textContent='تم تسجيل '+people.length+' مشاركًا. الفئة التي تختارها في التحدي تطبق على الجميع.';renderRoster();renderGroupScores();saveState()}
@@ -413,5 +423,5 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function resetPointsOnly(){if(!people.length){alert('سجّل المشاركين أولًا.');return}if(!confirm('تصفير نقاط جميع المشاركين والبدء من جديد مع الاحتفاظ بالأسماء؟'))return;pauseGroup();people.forEach(p=>{p.groupPoints=0;p.categoryPoints=0});categoryIndex=0;categoryDone=false;categoryResults=[];questionScored=false;scoredThisQuestion.clear();gleft=180;$('groupClock').textContent='03:00';$('groupPrompt').textContent='اضغط «سؤال جديد» لعرض التحدي الجماعي';$('categoryResult').classList.add('hidden');$('categoryResult').classList.remove('final-winner');$('nextCategoryBtn').classList.add('hidden');$('groupCategory').disabled=false;renderCategoryStatus();renderGroupScores();saveState();alert('تم تصفير النقاط مع الاحتفاظ بأسماء المشاركين.')}
 function clearGame(){if(!confirm('تأكيد تصفير جميع أسماء ونتائج اللعبة؟'))return;people=[];duel=null;categoryIndex=0;categoryDone=false;categoryResults=[];gleft=180;pauseGroup();$('groupClock').textContent='03:00';$('rosterInput').value='';$('roster').innerHTML='';$('rosterMsg').textContent='تم تصفير اللعبة.';renderGroupScores();localStorage.removeItem('theFloorState')}
 function home(){location.href='app.html'}
-restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textContent=formatClock(gleft);tab('players');
+restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textContent=formatClock(gleft);tab('home');
 </script></body></html>
