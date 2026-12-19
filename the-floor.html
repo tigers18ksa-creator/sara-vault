@@ -1247,6 +1247,100 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  border:1px solid #666c76!important;
 }
 
+
+/* Final responsive pass: fit all 15 names on the live screen */
+#gameTabs{display:none!important}
+#group:not(.hidden){
+ min-height:0!important;height:100%!important;max-height:100%!important;
+ overflow:hidden!important;
+}
+#groupScores{
+ order:99!important;
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(0,1fr)!important;
+ flex:0 0 clamp(175px,35vh,300px)!important;
+ height:clamp(175px,35vh,300px)!important;
+ min-height:175px!important;max-height:300px!important;
+ width:100%!important;box-sizing:border-box!important;
+ gap:4px!important;padding:4px!important;margin:4px 0 0!important;
+ overflow:hidden!important;
+}
+#groupScores .player-point-card{
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ box-sizing:border-box!important;padding:2px!important;gap:1px!important;
+ overflow:hidden!important;
+ background:#542d37!important;background-image:none!important;
+ border:1px solid #79535d!important;border-radius:8px!important;
+ box-shadow:inset 0 1px 0 #ffffff10,0 1px 3px #0003!important;
+}
+#groupScores .player-point-card b{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;
+ -webkit-line-clamp:2!important;
+ width:100%!important;min-width:0!important;max-height:2.25em!important;
+ margin:0!important;padding:0 1px!important;
+ color:#fff!important;font-size:clamp(11px,2.8vw,16px)!important;
+ line-height:1.1!important;font-weight:1000!important;text-align:center!important;
+ white-space:normal!important;overflow:hidden!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+#groupScores .player-point-card small{
+ display:block!important;flex:0 0 auto!important;
+ width:100%!important;margin:0!important;padding:0!important;
+ color:#f0dfe3!important;font-size:clamp(9px,2.2vw,12px)!important;
+ line-height:1.05!important;font-weight:950!important;text-align:center!important;
+ white-space:nowrap!important;
+}
+#groupScores .player-point-card .point-hint{display:none!important}
+@media(max-height:600px){
+ #groupScores{flex-basis:165px!important;height:165px!important;min-height:165px!important;gap:3px!important;padding:3px!important}
+ #groupScores .player-point-card b{font-size:clamp(10px,2.5vw,13px)!important}
+ #groupScores .player-point-card small{font-size:9px!important}
+}
+/* Dark neutral registration cards and fields */
+#players .name-entry{
+ background:#34373d!important;background-image:none!important;
+ border:1px solid #555a63!important;color:#f1f1f1!important;
+ box-shadow:inset 0 1px 2px #ffffff0a,0 2px 4px #0003!important;
+}
+#players .name-entry input,#players #playerCount{
+ background:#484c54!important;color:#fff!important;
+ border:1px solid #686e78!important;
+}
+#players .name-entry input::placeholder{color:#c2c5ca!important}
+/* Matte blue-and-white opening screen, with a recessed 3D feel */
+#home{
+ background:#dce8f5!important;color:#15385f!important;
+ border:2px solid #6685a8!important;
+ box-shadow:inset 0 5px 12px #8ca8c8,inset 0 -5px 12px #f7fbff,0 3px 8px #0003!important;
+}
+#home .start-kicker{color:#244d79!important;text-shadow:none!important}
+#home h1{
+ color:#f8fbff!important;-webkit-text-fill-color:#f8fbff!important;
+ background:none!important;filter:none!important;
+ text-shadow:0 2px 0 #345a83,0 4px 0 #27486d,0 6px 2px #102b4b!important;
+}
+#home p{color:#244363!important;text-shadow:none!important}
+#home .start-features span,
+#home .start-features span:nth-child(2),
+#home .start-features span:nth-child(3){
+ background:#d5e3f2!important;color:#1d426b!important;
+ border:1px solid #7897b8!important;border-radius:12px!important;
+ box-shadow:inset 0 3px 6px #9db4ce,inset 0 -3px 5px #f5f9ff,0 2px 3px #0002!important;
+ text-shadow:none!important;
+}
+#home .start-button{
+ background:#2e5f91!important;color:#fff!important;
+ border:1px solid #1c426a!important;border-radius:13px!important;
+ box-shadow:inset 0 4px 7px #173e68,inset 0 -4px 7px #497eaf,0 3px 5px #0003!important;
+ text-shadow:0 1px 1px #183858!important;
+}
+#home .start-button:active{transform:translateY(2px)!important;filter:none!important}
+#home .muted{color:#315476!important}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
