@@ -2562,3 +2562,71 @@ restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textCo
   background-size:18px 18px!important;
 }
 </style>
+
+
+<style id="floor-finish-button-and-result-score-clarity">
+/* Enlarge only the category-finish button; preserve every other action button */
+#group .actions button.danger[onclick="finishCategory()"]{
+  display:block!important;
+  flex:1 1 100%!important;
+  width:100%!important;
+  min-width:100%!important;
+  min-height:76px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding:18px 16px!important;
+  font-size:clamp(20px,5.2vw,25px)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+}
+/* Make each player's earned points prominent and fully readable on category results */
+#categoryResult:not(.hidden) .floor-result-row{
+  min-height:76px!important;
+  padding:10px 12px!important;
+  gap:7px!important;
+  overflow:visible!important;
+}
+#categoryResult:not(.hidden) .floor-result-row span:not(.result-rank){
+  display:block!important;
+  min-width:0!important;
+  width:100%!important;
+  color:#fff!important;
+  font-size:clamp(14px,3.8vw,18px)!important;
+  line-height:1.4!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+}
+#categoryResult:not(.hidden) .floor-result-row strong{
+  display:inline-block!important;
+  min-width:30px!important;
+  padding:1px 7px!important;
+  margin-inline:3px!important;
+  border-radius:6px!important;
+  background:#ffe08a!important;
+  color:#172238!important;
+  font-size:clamp(19px,5vw,24px)!important;
+  font-weight:1000!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+}
+#categoryResult:not(.hidden) .floor-result-total strong{
+  display:inline-block!important;
+  min-width:34px!important;
+  padding:2px 8px!important;
+  border-radius:7px!important;
+  background:#ffe08a!important;
+  color:#172238!important;
+  font-size:clamp(21px,5.5vw,27px)!important;
+}
+@media(max-height:700px){
+  #group .actions button.danger[onclick="finishCategory()"]{
+    min-height:68px!important;
+    padding:15px 12px!important;
+  }
+}
+</style>
