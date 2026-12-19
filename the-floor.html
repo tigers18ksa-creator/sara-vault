@@ -1001,3 +1001,24 @@ function clearGame(){if(!confirm('تأكيد تصفير جميع أسماء ون
 function home(){location.href='app.html'}
 restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textContent=formatClock(gleft);tab('home');
 </script></body></html>
+<style>
+/* Make point-award controls clearly tappable; black was masking the action */
+#groupScores .tile button{
+  background:linear-gradient(180deg,#d7ad62,#a97832)!important;
+  color:#20170c!important;
+  border:1px solid #76501f!important;
+  box-shadow:0 2px 5px #0003!important;
+  font-weight:1000!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  opacity:1!important;
+}
+#groupScores .tile button:disabled{
+  background:#d2cec6!important;
+  color:#625d55!important;
+  border:1px solid #aaa39a!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  cursor:not-allowed!important;
+}
+</style>
