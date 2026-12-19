@@ -1030,6 +1030,33 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
 }
 #newGroupPromptBtn{border:1px solid #a9d9ff!important}
 
+
+/* Emphasize only the two main group controls; preserve all other button layout */
+#group .actions #newGroupPromptBtn,
+#group .actions #startGroupBtn{
+ padding:10px 14px!important;
+ min-height:42px!important;
+ font-size:13px!important;
+ font-weight:1000!important;
+ border-radius:12px!important;
+ letter-spacing:.1px!important;
+ transform:none!important;
+}
+#group .actions #newGroupPromptBtn{
+ color:#fff!important;
+ background:linear-gradient(135deg,#1769d2,#24a9f2)!important;
+ border:1px solid #8bd7ff!important;
+ box-shadow:0 0 10px #258df477,inset 0 1px 3px #ffffff55!important;
+}
+#group .actions #startGroupBtn{
+ color:#fff!important;
+ background:linear-gradient(135deg,#b92343,#f04c65)!important;
+ border:1px solid #ffabb9!important;
+ box-shadow:0 0 10px #e33d5c77,inset 0 1px 3px #ffffff55!important;
+}
+#group .actions #newGroupPromptBtn:active,
+#group .actions #startGroupBtn:active{filter:brightness(1.15)}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
