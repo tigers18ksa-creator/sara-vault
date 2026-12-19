@@ -2175,3 +2175,53 @@ restoreState();renderCategoryStatus();renderGroupScores();$('groupClock').textCo
   border-bottom-color:#806321!important;
 }
 </style>
+
+<style id="floor-final-winner-fit">
+/* Compact final leaderboard: show all 15 players together on phone screens */
+#categoryResult.final-winner:not(.hidden){
+  position:fixed!important;z-index:100000!important;
+  inset:2vh 2vw!important;width:auto!important;max-width:none!important;
+  height:96vh!important;max-height:96vh!important;min-height:0!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  box-sizing:border-box!important;padding:clamp(8px,1.8vh,14px)!important;
+  display:block!important;
+}
+#categoryResult.final-winner .floor-result-heading{
+  font-size:clamp(18px,3.4vh,25px)!important;margin:0 0 5px!important;
+}
+#categoryResult.final-winner .floor-result-winner{
+  font-size:clamp(15px,2.7vh,20px)!important;margin:4px 0 7px!important;
+}
+#categoryResult.final-winner .floor-result-subtitle{
+  font-size:clamp(12px,2.2vh,16px)!important;margin:4px 0 7px!important;
+}
+#categoryResult.final-winner .floor-result-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:5px!important;text-align:right!important;
+}
+#categoryResult.final-winner .floor-result-row{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;flex-wrap:wrap!important;
+  gap:3px 8px!important;min-width:0!important;
+  padding:6px 8px!important;border-radius:8px!important;
+  font-size:clamp(12px,2.1vh,15px)!important;line-height:1.25!important;
+}
+#categoryResult.final-winner .floor-result-row b{
+  flex:1 1 100%!important;font-size:1em!important;line-height:1.25!important;
+}
+#categoryResult.final-winner .floor-result-row span{
+  flex:1 1 auto!important;font-size:.95em!important;white-space:normal!important;
+}
+#categoryResult.final-winner .floor-result-row strong{
+  font-size:1.12em!important;
+}
+@media(max-width:520px){
+  #categoryResult.final-winner .floor-result-list{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:4px!important;
+  }
+  #categoryResult.final-winner .floor-result-row{
+    padding:5px 6px!important;font-size:12px!important;
+  }
+}
+</style>
