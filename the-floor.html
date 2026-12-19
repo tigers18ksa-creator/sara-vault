@@ -1799,6 +1799,77 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  font-weight:900!important;
 }
 
+
+/* Latest THE FLOOR controls and scoreboard refinement */
+#groupScores .player-point-card{
+ background:linear-gradient(145deg,#239653 0%,#14743e 52%,#0b542d 100%)!important;
+ border:1px solid rgba(176,255,205,.58)!important;
+ box-shadow:inset 0 2px 6px rgba(210,255,225,.25),inset 0 -5px 9px rgba(0,35,16,.42),0 2px 6px rgba(0,0,0,.3)!important;
+ padding:5px 4px!important;
+}
+#groupScores .player-point-card b,
+#groupScores .player-point-card small,
+#groupScores .player-point-card .point-hint{
+ color:#fff!important;
+ font-weight:1000!important;
+ text-shadow:0 1px 2px rgba(0,35,16,.55)!important;
+}
+#groupScores .player-point-card b{font-size:clamp(12px,3.3vw,17px)!important;line-height:1.16!important}
+#groupScores .player-point-card small{font-size:clamp(10px,2.5vw,12px)!important}
+#groupScores .player-point-card:active{transform:scale(.97);filter:brightness(1.14)}
+#groupClock{
+ color:#fff!important;
+ font-size:clamp(54px,10vh,78px)!important;
+ font-weight:1000!important;
+ letter-spacing:2px!important;
+ text-shadow:0 0 5px #fff,0 0 12px #f6d36f,0 0 24px #d69b36,0 0 38px #a66c19!important;
+ background:linear-gradient(180deg,#343238,#1d1c20)!important;
+ border:2px solid #d8b35f!important;
+ border-radius:16px!important;
+ padding:7px 16px!important;
+ width:max-content!important;
+ max-width:100%!important;
+ margin:7px auto!important;
+ box-shadow:inset 0 2px 8px #0009,0 0 10px #d8b35f88,0 0 22px #d8b35f55!important;
+ animation:floorClockGlow 1.8s ease-in-out infinite alternate!important;
+ transition:all .25s ease!important;
+}
+@keyframes floorClockGlow{
+ from{filter:brightness(.96);box-shadow:inset 0 2px 8px #0009,0 0 8px #d8b35f77,0 0 15px #d8b35f44}
+ to{filter:brightness(1.18);box-shadow:inset 0 2px 8px #0009,0 0 15px #ffe49b,0 0 30px #d8a744aa}
+}
+#newGroupPromptBtn{
+ font-size:clamp(15px,3.8vw,18px)!important;
+ font-weight:1000!important;
+ padding:12px 17px!important;
+ min-height:46px!important;
+ background:linear-gradient(145deg,#347bd0,#164c91)!important;
+ border:2px solid #b9dcff!important;
+ box-shadow:inset 0 2px 4px #ffffff55,0 4px 10px #0005,0 0 9px #4c9cff66!important;
+}
+#startGroupBtn{
+ font-size:clamp(12px,3vw,14px)!important;
+ font-weight:900!important;
+ padding:9px 12px!important;
+ min-height:40px!important;
+}
+#group .actions button.danger,
+#group .actions button[onclick="nextCategory()"]{
+ font-size:clamp(14px,3.5vw,17px)!important;
+ font-weight:1000!important;
+ min-height:43px!important;
+ padding:11px 15px!important;
+ border:2px solid #ffd2d2!important;
+ box-shadow:0 3px 9px #0005,0 0 10px #e65b5b55!important;
+}
+#group .actions button.danger{background:linear-gradient(145deg,#bd4242,#7c2028)!important}
+#group .actions button[onclick="nextCategory()"]{background:linear-gradient(145deg,#d6ad50,#92651d)!important;color:#fff!important;border-color:#ffe3a0!important}
+#categoryResult{font-size:clamp(16px,3.8vw,21px)!important}
+@media(max-height:700px){
+ #groupClock{font-size:clamp(48px,8vh,64px)!important;padding:5px 12px!important;margin:4px auto!important}
+ #newGroupPromptBtn{min-height:42px!important;padding:9px 13px!important}
+ #groupScores .player-point-card{padding:4px 3px!important}
+}
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
