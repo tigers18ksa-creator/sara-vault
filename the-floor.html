@@ -1127,6 +1127,52 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #players .actions button{height:30px!important;min-height:30px!important}
 }
 
+
+/* Final guaranteed 15-player scoreboard on the live question screen */
+#group:not(.hidden){
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ min-height:0!important;height:100%!important;max-height:100%!important;
+ overflow:hidden!important;box-sizing:border-box!important;
+}
+#groupScores{
+ order:99!important;display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;grid-auto-rows:minmax(0,1fr)!important;
+ flex:0 0 clamp(230px,34vh,300px)!important;
+ width:100%!important;height:clamp(230px,34vh,300px)!important;
+ min-height:230px!important;max-height:300px!important;
+ margin:5px 0 0!important;padding:4px!important;gap:4px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+ align-items:stretch!important;justify-items:stretch!important;
+}
+#groupScores .player-point-card{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ box-sizing:border-box!important;padding:3px 2px!important;gap:2px!important;
+ overflow:hidden!important;
+}
+#groupScores .player-point-card b{
+ display:block!important;flex:0 1 auto!important;width:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ font-size:clamp(11px,3vw,15px)!important;line-height:1.15!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+ text-align:center!important;overflow:visible!important;
+}
+#groupScores .player-point-card small{
+ display:block!important;flex:0 0 auto!important;margin:0!important;
+ font-size:clamp(9px,2.4vw,12px)!important;line-height:1.1!important;
+ white-space:nowrap!important;
+}
+#groupScores .player-point-card .point-hint{display:none!important}
+@media(max-height:740px){
+ #groupScores{flex-basis:230px!important;height:230px!important;min-height:230px!important}
+ #groupScores .player-point-card{padding:2px!important;gap:1px!important}
+ #groupScores .player-point-card b{font-size:11px!important}
+ #groupScores .player-point-card small{font-size:9px!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
