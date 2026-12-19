@@ -1908,6 +1908,57 @@ input,select,textarea{background:#f7f4ee;border-color:#918779;color:#242326}
  #groupClock{font-size:clamp(58px,10vh,76px)!important}
  #group .actions button.danger[onclick="finishCategory()"]{min-height:48px!important;padding:11px 16px!important}
 }
+
+/* Latest requested THE FLOOR button hierarchy and recessed reset control */
+#group .actions #newGroupPromptBtn{
+ font-size:clamp(19px,4.8vw,23px)!important;
+ font-weight:1000!important;
+ min-height:56px!important;
+ padding:15px 20px!important;
+ border:2px solid #d8edff!important;
+ border-radius:14px!important;
+ background:linear-gradient(145deg,#3c91ec 0%,#1768bd 58%,#104b91 100%)!important;
+ box-shadow:inset 0 3px 5px #ffffff66,inset 0 -5px 8px #082d5d88,0 4px 0 #092d57,0 0 13px #4c9fff88!important;
+ text-shadow:0 1px 2px #082d57!important;
+}
+#group .actions #startGroupBtn{
+ font-size:clamp(13px,3.2vw,15px)!important;
+ min-height:42px!important;
+ padding:10px 13px!important;
+}
+#group .actions button.danger[onclick="finishCategory()"]{
+ font-size:clamp(19px,4.8vw,23px)!important;
+ min-height:58px!important;
+ padding:15px 20px!important;
+ border-width:3px!important;
+ border-color:#fff0f0!important;
+ border-radius:14px!important;
+ box-shadow:inset 0 3px 5px #ffffff44,inset 0 -5px 8px #3e0d14aa,0 5px 0 #451317,0 0 16px #ff777799!important;
+}
+#group .actions .reset-game-btn{
+ color:#fff!important;
+ font-size:clamp(16px,4vw,19px)!important;
+ font-weight:1000!important;
+ min-height:54px!important;
+ padding:14px 18px!important;
+ border:2px solid #f0e5ff!important;
+ border-radius:14px!important;
+ background:linear-gradient(145deg,#a77be8 0%,#7540b5 48%,#4b247f 100%)!important;
+ box-shadow:inset 0 3px 6px #ffffff66,inset 0 -6px 9px #281044aa,0 4px 0 #321653,0 0 13px #a978ed88!important;
+ text-shadow:0 1px 2px #321653!important;
+}
+#group .actions #newGroupPromptBtn:active,
+#group .actions button.danger[onclick="finishCategory()"]:active,
+#group .actions .reset-game-btn:active{
+ transform:translateY(2px) scale(.985)!important;
+ filter:brightness(1.12)!important;
+}
+@media(max-height:700px){
+ #group .actions #newGroupPromptBtn{min-height:49px!important;padding:12px 15px!important;font-size:clamp(17px,4.2vw,20px)!important}
+ #group .actions button.danger[onclick="finishCategory()"]{min-height:50px!important;padding:12px 16px!important;font-size:clamp(17px,4.2vw,20px)!important}
+ #group .actions .reset-game-btn{min-height:48px!important;padding:11px 14px!important;font-size:clamp(14px,3.6vw,17px)!important}
+}
+
 </style></head><body><main class="wrap">
 <div class="top"><div><div class="brand">THE FLOOR</div><div class="sub">مسابقة صوتية جماعية · خزنة سارة</div></div><span class="pill">لعب جماعي · حتى 15 مشاركًا</span></div>
 <section class="panel" id="home"><div class="start-screen"><div class="start-kicker">خزنة سارة تقدم</div><h1>THE FLOOR</h1><p>تحدّي جماعي صوتي.. ١٥ فئة، سرعة بديهة، ونقاط حتى نعرف الفائز!</p><div class="start-features"><span>👥 حتى 15 لاعب</span><span>⏱️ 3 دقائق لكل فئة</span><span>🎤 لعب جماعي</span></div><button class="start-button" onclick="tab('players')">العب الآن ←</button><div class="muted">جهّزوا أسماء المشاركين وابدؤوا التحدي</div></div></section>
